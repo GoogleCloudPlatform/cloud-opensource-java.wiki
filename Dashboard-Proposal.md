@@ -1,4 +1,4 @@
-The dashboard will be one-level deep hierarchy of HTML pages that can be generated from Maven.
+The dashboard will be one-level deep hierarchy of HTML pages that can be generated from Maven. An App Engine cron job can periodically run a Maven build and push the results to Google Cloud Storage from where it's served. 
 
 The top page lists the projects and scores each project:
 
@@ -23,7 +23,8 @@ You can drill down on each project to see the specific problems and recommendati
 
 * Runtime  ✓
 * Compile time: failed
-    ```
+
+```
 [WARNING] 
 Dependency convergence error for com.google.http-client:google-http-client:1.19.0 paths to dependency are:
 +-com.google.cloud.tools.dependencies:dependencytest:0.0.1-SNAPSHOT
@@ -40,7 +41,7 @@ and
         +-com.google.http-client:google-http-client:1.23.0
 and
 ...
-    ```
+```
 
 ### Dependency Versions
 
