@@ -18,7 +18,7 @@ The dashboard will be one-level deep hierarchy of static HTML pages that is gene
 The top page lists the artifacts and status of each:
 
 | Artifact  | Upper Bounds | Convergence |
-| ------------- | ------------- |
+| ------------- | ------------- | ------------- |
 | io.grpc:grpc-auth:1.15.0 | Green | Red |
 | com.google.protobuf:protobuf-java:3.6.1 | Green | Green |
 | com.google.api:gax:1.32.0  | Green | Red |
