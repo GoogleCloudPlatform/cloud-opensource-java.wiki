@@ -1,4 +1,4 @@
-The Google Cloud Java Code Hygiene dashboard reports on the status of the dependencies managed by the Google Cloud BOM. The exact contents of the BOM are still being worked out, but currently that's about 130 separate artifacts, all available from Maven Central. Most, though not all, of these artifacts, have source code published in Github.
+The Google Cloud Java Code Hygiene dashboard reports on the status of the dependencies managed by the Google Cloud BOM (`com.google.cloud:cloud-oss-bom`). The exact contents of the BOM are still being worked out, but currently that's about 130 separate artifacts, all available from Maven Central. Most, though not all, of these artifacts, have source code published in Github.
 
 ## Reports and Checks
 
@@ -14,6 +14,11 @@ Other checks may include:
 * Google code style
 
 etc.
+
+In addition, we can perform an upper bounds check across all the targeted libraries. For instance, `com.google.api:gax:1.32.0` may only need version 20.0 of Guava to satisfy the upper bounds check within its own tree. However, if `io.grpc:grpc-netty:1.15.0` requires Guava 23.0 we can suggest that `com.google.api:gax:1.32.0` optionally upgrade to 23.0.
+
+This is optional because Java minimum versions may interfere with which dependency versions a library can accept. It is not always possible to upgrade every library to the latest version of each dependency.
+
 
 ### Upper Bounds
 
