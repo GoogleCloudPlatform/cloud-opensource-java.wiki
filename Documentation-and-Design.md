@@ -7,6 +7,7 @@ Not all of these docs are public yet:
 * [Ad hoc Dependency Fixes for Google Cloud Java Orbit Libraries (JDD-A)](http://go/jdd-adhoc-fixes)
 * [Fixlog](http://go/fixlog)
 * [Cloud Java BOM Proposal](http://go/cloud-java-bom)
-   * [Da BOM](go/da-bom)
-   * [Atomic BOMs](go/atomic-boms)
-   * [Beam GCP dependency graph](go/beam-gcp-dep-graph)
+   * [Da BOM](http://go/da-bom)
+   * [Atomic BOMs](http://go/atomic-boms)
+   * [Beam GCP dependency graph](http://go/beam-gcp-dep-graph)
+
