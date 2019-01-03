@@ -10,4 +10,5 @@ Not all of these docs are public yet:
    * [Da BOM](http://go/da-bom)
    * [Atomic BOMs](http://go/atomic-boms)
    * [Beam GCP dependency graph](http://go/beam-gcp-dep-graph)
+* [Beam Dependency Management Proposal](http://go/beam-dependencies-proposal)
 
