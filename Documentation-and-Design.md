@@ -11,4 +11,4 @@ Not all of these docs are public yet:
    * [Atomic BOMs](http://go/atomic-boms)
    * [Beam GCP dependency graph](http://go/beam-gcp-dep-graph)
 * [Beam Dependency Management Proposal](http://go/beam-dependencies-proposal)
-
+* [Tooling](http://go/jdd-tools)
