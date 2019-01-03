@@ -6,3 +6,7 @@ Not all of these docs are public yet:
 * [Java Diamond Dependency Conflict Effort](https://docs.google.com/document/d/1g1NtNX3l9i0psrB7MVLfcUL2PnP-l0xNoMzMqrVurnU/edit#heading=h.h8eya42gz6fp) includes some definitions and terminology
 * [Ad hoc Dependency Fixes for Google Cloud Java Orbit Libraries (JDD-A)](http://go/jdd-adhoc-fixes)
 * [Fixlog](http://go/fixlog)
+* [Cloud Java BOM Proposal](http://go/cloud-java-bom)
+   * [Da BOM](go/da-bom)
+   * [Atomic BOMs](go/atomic-boms)
+   * [Beam GCP dependency graph](go/beam-gcp-dep-graph)
