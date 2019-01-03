@@ -13,4 +13,4 @@ Not all of these docs are public yet:
 * [Beam Dependency Management Proposal](http://go/beam-dependencies-proposal)
 * [Tooling](http://go/jdd-tools)
    * [Static Linkage Checker](http://go/jdd-static-linkage-checker)
-   * [Build BOM Generato](http://go/build-bom-generator)  
+   * [Build BOM Generator](http://go/build-bom-generator)  
