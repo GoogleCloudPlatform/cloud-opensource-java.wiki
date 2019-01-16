@@ -174,8 +174,14 @@ A slightly more obvious solution is to choose a version of the conflicting depen
   </dependencies>
 ```
 
-BOM
-
 ### Does Gradle solve this?
 
 Yes, in this case. Gradle uses a different dependency mediation algorithm that always chooses the most recent version of any conflicting dependency. However, there are other, more complex cases where Maven's algorithm succeeds and Gradle's fails. 
+
+### BOM
+
+The solution we are pursuing is a combination of tooling, documentation, and code changes in the underlying GCP libraries. Most importantly we are developing a bill of materials (BOM) that covers the entire GCP orbit. The BOM will provide mutually compatible versions of all GCP libraries.
+
+Where no such N-way mutually compatible versions exist, we will 
+
+
