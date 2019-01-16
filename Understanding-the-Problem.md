@@ -152,5 +152,30 @@ Then the version of Guava referenced by io.grpc:grpc-core:1.17.1 is chosen inste
 
 This fixes this simple case. However there are more complex cases where there is no acceptable ordering of the dependencies. Also, it's quite hard to find or understand why this happens. 
 
+A slightly more obvious solution is to choose a version of the conflicting dependency explicitly:
 
-Does Gradle solve this?
+```xml
+  <dependencies>
+    <dependency>
+      <groupId>com.google.api-client</groupId>
+      <artifactId>google-api-client</artifactId>
+      <version>1.27.0</version>
+    </dependency>
+    <dependency>
+      <groupId>io.grpc</groupId>
+      <artifactId>grpc-core</artifactId>
+      <version>1.17.1</version>
+    </dependency>
+    <dependency>
+      <groupId>com.google.guava</groupId>
+      <artifactId>guava</artifactId>
+      <version>26.0-android</version>
+    </dependency>
+  </dependencies>
+```
+
+BOM
+
+### Does Gradle solve this?
+
+Yes, in this case. Gradle uses a different dependency mediation algorithm that always chooses the most recent version of any conflicting dependency. However, there are other, more complex cases where Maven's algorithm succeeds and Gradle's fails. 
