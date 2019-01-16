@@ -119,8 +119,15 @@ java.lang.NoSuchMethodError: com.google.common.base.Verify.verify(ZLjava/lang/St
 [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
 ```
 
-What happened? In brief, io.grpc:grpc-core:1.17.1 needs a particular overloaded `verify` method that is present in Guava 26.0. However  com.google.api-client:google-api-client:1.27.0 instead pulls in Guava 20.0 which does not have this method. This is not discovered until runtime when something follows a code path that tries to call the missing method and fails.
+What happened? In brief, io.grpc:grpc-core:1.17.1 needs a particular overloaded `verify` method that is present in Guava 26.0. However, com.google.api-client:google-api-client:1.27.0 instead pulls in Guava 20.0 which does not have this method. This is not discovered until runtime when something follows a code path that tries to call the missing method and fails.
 
 ## Is this example too simple?
 
+Indeed this is deliberately as small an example as we could contrive to make the problem clear. There are two features that make it look perhaps too much of a contrived problem:
+
+1. We put it in the io.grpc.internal package instead of a user package. This is because `DnsNameResolver.maybeChooseServiceConfig` is package protected. However that code is not dead. It is indirectly reachable from user code. However, it's easier to see and understand what's happening if we invoke the method directly. 
+
+2. This program does not actually use com.google.api-client:google-api-client:1.27.0. You could simply eliminate this dependency and the problem goes away. However we can easily imagine a program that uses both com.google.api-client:google-api-client:1.27.0 and  io.grpc:grpc-core:1.17.1. It would simply be slightly larger than the one we have here. 
+
+## How can we fix this?
 
