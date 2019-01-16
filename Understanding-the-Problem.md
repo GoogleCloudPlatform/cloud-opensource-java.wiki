@@ -127,7 +127,30 @@ Indeed this is deliberately as small an example as we could contrive to make the
 
 1. We put it in the io.grpc.internal package instead of a user package. This is because `DnsNameResolver.maybeChooseServiceConfig` is package protected. However that code is not dead. It is indirectly reachable from user code. However, it's easier to see and understand what's happening if we invoke the method directly. 
 
-2. This program does not actually use com.google.api-client:google-api-client:1.27.0. You could simply eliminate this dependency and the problem goes away. However we can easily imagine a program that uses both com.google.api-client:google-api-client:1.27.0 and  io.grpc:grpc-core:1.17.1. It would simply be slightly larger than the one we have here. 
+2. This program does not actually use com.google.api-client:google-api-client:1.27.0. You could simply eliminate this dependency and the problem goes away. However we can easily imagine a program that uses both com.google.api-client:google-api-client:1.27.0 and io.grpc:grpc-core:1.17.1. It would simply be slightly larger than the one we have here. 
 
 ## How can we fix this?
 
+There are several ways. Instead of removing com.google.api-client:google-api-client:1.27.0 we could rewrite the pom.xml to put this dependency second:
+
+```
+  <dependencies>
+    <dependency>
+      <groupId>io.grpc</groupId>
+      <artifactId>grpc-core</artifactId>
+      <version>1.17.1</version>
+    </dependency>
+    <dependency>
+      <groupId>com.google.api-client</groupId>
+      <artifactId>google-api-client</artifactId>
+      <version>1.27.0</version>
+    </dependency>
+  </dependencies>
+```
+
+Then the version of Guava referenced by io.grpc:grpc-core:1.17.1 is chosen instead of com.google.api-client:google-api-client:1.27.0. 
+
+This fixes this simple case. However there are more complex cases where there is no acceptable ordering of the dependencies. Also, it's quite hard to find or understand why this happens. 
+
+
+Does Gradle solve this?
