@@ -14,4 +14,9 @@ Not all of these docs are public yet:
 * [Beam Dependency Management Proposal](http://go/beam-dependencies-proposal)
 * [Tooling](http://go/jdd-tools)
    * [Static Linkage Checker](http://go/jdd-static-linkage-checker)
-   * [Build BOM Generator](http://go/build-bom-generator)  
+   * [Build BOM Generator](http://go/build-bom-generator) 
+
+## Bibliography
+
+* ["Do the Dependency Conflicts in My Project Matter?"](https://github.com/DeccaDC/Decca/blob/decca-2.0-SNAPSHOT/Do%20the%20Dependency%20Conflicts%20in%20My%20Project%20Matter.pdf), ESCE/FSE 2018
+ 
