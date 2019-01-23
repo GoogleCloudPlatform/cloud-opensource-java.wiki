@@ -60,7 +60,7 @@ Start with this pom.xml. It has exactly two dependencies, com.google.api-client:
 </project>
 ```
 
-We also need a single .java source file:
+You also need a single .java source file:
 
 ```java
 package io.grpc.internal;
@@ -176,7 +176,7 @@ A slightly more obvious solution is to choose a version of the conflicting depen
 
 ### Does Gradle solve this?
 
-Yes, in this case. Gradle uses a different dependency mediation algorithm that always chooses the most recent version of any conflicting dependency. However, there are other, more complex cases where Maven's algorithm succeeds and Gradle's fails. 
+Yes, in this case. Gradle uses a different dependency mediation algorithm that always chooses the most recent version of any conflicting dependency. However, there are other, more complex cases where Maven's algorithm succeeds and Gradle's fails.
 
 ### BOM
 
@@ -184,4 +184,6 @@ The solution we are pursuing is a combination of tooling, documentation, and cod
 
 Where no such N-way mutually compatible versions exist, we will update the relevant libraries so that compatible versions do exist. 
 
+### requireUpperBoundsDeps 
 
+The Maven enforcer plugin can optionally fail the build if the dependency mediation algorithm selects any version other than the latest one found in the tree. In this case 
