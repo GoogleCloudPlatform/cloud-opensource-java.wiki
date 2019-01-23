@@ -186,4 +186,44 @@ Where no such N-way mutually compatible versions exist, we will update the relev
 
 ### requireUpperBoundsDeps 
 
-The Maven enforcer plugin can optionally fail the build if the dependency mediation algorithm selects any version other than the latest one found in the tree. In this case 
+The [Maven enforcer plugin](https://maven.apache.org/enforcer/enforcer-rules/requireUpperBoundDeps.html) can optionally fail the build if the dependency mediation algorithm selects any version other than the latest one found in the tree. In the example shown here, that does change the problem from a runtime error to a compile time error:
+
+```
+[WARNING] Rule 0: org.apache.maven.plugins.enforcer.RequireUpperBoundDeps failed with message:
+Failed while enforcing RequireUpperBoundDeps. The error(s) are [
+Require upper bound dependencies error for com.google.guava:guava:20.0 paths to dependency are:
++-com.google.cloud.tools.opensource:no-such-method-error-example:1.0-SNAPSHOT
+  +-com.google.api-client:google-api-client:1.27.0
+    +-com.google.guava:guava:20.0
+and
++-com.google.cloud.tools.opensource:no-such-method-error-example:1.0-SNAPSHOT
+  +-io.grpc:grpc-core:1.17.1
+    +-com.google.guava:guava:26.0-android
+and
++-com.google.cloud.tools.opensource:no-such-method-error-example:1.0-SNAPSHOT
+  +-com.google.api-client:google-api-client:1.27.0
+    +-com.google.oauth-client:google-oauth-client:1.27.0
+      +-com.google.guava:guava:20.0
+and
++-com.google.cloud.tools.opensource:no-such-method-error-example:1.0-SNAPSHOT
+  +-com.google.api-client:google-api-client:1.27.0
+    +-com.google.oauth-client:google-oauth-client:1.27.0
+      +-com.google.http-client:google-http-client:1.27.0
+        +-com.google.guava:guava:20.0
+]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 3.119 s
+[INFO] Finished at: 2019-01-23T15:03:07-05:00
+[INFO] Final Memory: 9M/159M
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.0.0-M2:enforce (enforce) on project no-such-method-error-example: Some Enforcer rules have failed. Look above for specific messages explaining why the rule failed. -> [Help 1]
+[ERROR] 
+```
+
+However:
+
+1. This requires end users to specifically add this enforcer rule to their builds.
+
+2. Upper bounds isn't always correct. Sometimes a project may work with a less recent version and fail with the most recent version. It all depends on what kinds of changes are made in between releases.
