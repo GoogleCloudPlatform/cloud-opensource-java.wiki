@@ -28,6 +28,8 @@ java.lang.NoSuchMethodError: com.google.common.base.Verify.verify(ZLjava/lang/St
 [INFO] BUILD FAILURE
 ```
 
+Now you have a Maven project with a diamond dependency conflict.
+
 # Diagnosis of Linkage Error
 
 (This section can be skipped if you just want to learn the enforcer rule.)
