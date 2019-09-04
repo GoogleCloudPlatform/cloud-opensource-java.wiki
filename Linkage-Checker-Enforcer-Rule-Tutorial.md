@@ -5,8 +5,8 @@ In this tutorial, you’ll learn how to apply the enforcer rule to detect the er
 Checkout project via Git. Our project contains `example-problems` directory.
 
 ```
-git clone https://github.com/GoogleCloudPlatform/cloud-opensource-java.git
-cd cloud-opensource-java/example-problems/no-such-method-error-signature-mismatch
+$ git clone https://github.com/GoogleCloudPlatform/cloud-opensource-java.git
+$ cd cloud-opensource-java/example-problems/no-such-method-error-signature-mismatch
 ```
 
 The following commands assume that this `no-such-method-error-signature-mismatch` as current working directory.
