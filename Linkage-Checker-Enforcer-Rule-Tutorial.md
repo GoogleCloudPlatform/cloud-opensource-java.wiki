@@ -11,7 +11,7 @@ $ cd cloud-opensource-java/example-problems/no-such-method-error-signature-misma
 
 The following commands assume that this `no-such-method-error-signature-mismatch` as current working directory.
 
-Compile and run the project. You’ll see `NoSuchMethodError`:
+Compile and run the project. You observe `NoSuchMethodError`:
 
 ```
 $ mvn clean compile exec:java
