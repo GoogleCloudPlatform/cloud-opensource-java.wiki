@@ -1,4 +1,4 @@
-In this tutorial, you’ll learn how to apply the enforcer rule to detect the error statically using the enforcer rule. The target audience is Java developers who already know Maven command (`mvn`).
+In this tutorial, you’ll learn how to apply the enforcer rule to statically detect Java diamond dependency conflicts using the enforcer rule. The target audience is Java developers who already know Maven command (`mvn`).
 
 # Setup
 
