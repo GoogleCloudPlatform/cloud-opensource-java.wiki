@@ -2,13 +2,30 @@ In this tutorial, you’ll learn how to apply the enforcer rule to detect the er
 
 # Setup
 
-Checkout project
+Checkout project via Git. Our project contains `example-problems` directory.
 
-cd 
+```
+git clone https://github.com/GoogleCloudPlatform/cloud-opensource-java.git
+cd cloud-opensource-java/example-problems/no-such-method-error-signature-mismatch
+```
 
-The following commands assume that this as current working directory.
+The following commands assume that this `no-such-method-error-signature-mismatch` as current working directory.
 
-Run the project. You’ll see `NoSuchMethodError`.
+Compile and run the project. You’ll see `NoSuchMethodError`:
+
+```
+$ mvn clean compile
+...
+[INFO] BUILD SUCCESS
+...
+$ mvn exec:java
+...
+java.lang.NoSuchMethodError: com.google.common.base.Verify.verify(ZLjava/lang/String;Ljava/lang/Object;)V
+    at io.grpc.internal.DnsNameResolver.maybeChooseServiceConfig (DnsNameResolver.java:514)
+    at io.grpc.internal.App.main (App.java:31)
+...
+[INFO] BUILD FAILURE
+```
 
 # Diagnosis of Linkage Error
 
