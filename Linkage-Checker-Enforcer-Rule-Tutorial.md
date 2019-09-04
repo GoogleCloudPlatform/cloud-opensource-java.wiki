@@ -14,12 +14,7 @@ The following commands assume that this `no-such-method-error-signature-mismatch
 Compile and run the project. You’ll see `NoSuchMethodError`:
 
 ```
-$ mvn clean compile
-...
-[INFO] BUILD SUCCESS
-```
-```
-$ mvn exec:java
+$ mvn clean compile exec:java
 ...
 java.lang.NoSuchMethodError: com.google.common.base.Verify.verify(ZLjava/lang/String;Ljava/lang/Object;)V
     at io.grpc.internal.DnsNameResolver.maybeChooseServiceConfig (DnsNameResolver.java:514)
