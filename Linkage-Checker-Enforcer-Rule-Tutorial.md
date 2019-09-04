@@ -17,7 +17,8 @@ Compile and run the project. You’ll see `NoSuchMethodError`:
 $ mvn clean compile
 ...
 [INFO] BUILD SUCCESS
-...
+```
+```
 $ mvn exec:java
 ...
 java.lang.NoSuchMethodError: com.google.common.base.Verify.verify(ZLjava/lang/String;Ljava/lang/Object;)V
