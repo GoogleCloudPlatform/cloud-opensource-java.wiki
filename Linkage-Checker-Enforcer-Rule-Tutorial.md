@@ -27,7 +27,7 @@ Now you have a Maven project with a diamond dependency conflict.
 
 # Diagnosis of Linkage Error
 
-(This section can be skipped if you just want to learn the enforcer rule.)
+(This section can be skipped if you just want to learn Linkage Checker Enforcer Rule.)
 
 Why did the `NoSuchMethodError` occur?
 
