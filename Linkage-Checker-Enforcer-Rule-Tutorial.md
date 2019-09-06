@@ -69,13 +69,21 @@ Next, let's check the difference between guava version 20.0 and 26.0-android.
 
 The first thing you notice is the suffix "-android". Recent Guava releases publish two flavor of builds: one is for JRE 8 (suffix "-jre") and the other is for JRE 7 and Android platform (suffix "-android") ([Adding Guava to your build](https://github.com/google/guava#adding-guava-to-your-build)). The artifact `com.google.api-client:google-api-client` uses "-android" flavor because the artifact supports JRE 7.
 
-What about the missing method `com.google.common.base.Verify.verify(ZLjava/lang/String;Ljava/lang/Object;)V`? The method signature is encoded in Java VM-internal format. The table in [4.2. The Internal Form of Names](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-4.html#jvms-4.3) helps you decode the message.
+What about the missing method `com.google.common.base.Verify.verify(ZLjava/lang/String;Ljava/lang/Object;)V`? The method signature is encoded in JVM-internal format. The table in [4.2. The Internal Form of Names](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-4.html#jvms-4.3) helps you decode the message.
 
 ```
 com.google.common.base.Verify.verify(ZLjava/lang/String;Ljava/lang/Object;)V
 ```
 
-Is `verify` method in class `com.google.common.base.Verify` that takes arguments `(boolean, String, Object)` with return value `void`.
+Is `verify` method in class `com.google.common.base.Verify` that takes arguments `(boolean, String, Object)` with return value `void`. So the error message means the JVM tried to find the following method but it could not find it in `Verify` class.
+
+```
+package com.google.common.base;
+
+class Verify {
+  void verify(boolean arg0, String arg1, Object arg2) {...
+}
+```
 
 
 # Linkage Checker Enforcer Rule
