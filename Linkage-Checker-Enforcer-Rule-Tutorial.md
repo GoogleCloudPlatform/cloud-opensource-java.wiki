@@ -86,10 +86,8 @@ com.google.common.base.Verify.verify(ZLjava/lang/String;Ljava/lang/Object;)V
 Is `verify` method in class `com.google.common.base.Verify` that takes arguments `(boolean, String, Object)` with return value `void`. So the error message means the JVM tried to find the following method but it could not find it in `Verify` class.
 
 ```
-package com.google.common.base;
-
-class Verify {
-  void verify(boolean, String, Object) {...
+class com.google.common.base.Verify {
+  void verify(boolean, java.lang.String, java.lang.Object) {...
 }
 ```
 
@@ -108,7 +106,7 @@ public final class com.google.common.base.Verify {
 ...
 ```
 
-The 6th method is the method JVM failed to find in version 20.0. In fact, when you run javap command with guava-20.0.jar, you can confirm the method is not implemented in that version:
+The 6th method is the method we are looking for with regard to the `NoSuchMethodError`. In fact, when you run javap command with guava-20.0.jar, you can confirm the method is not implemented in that version:
 
 ```
 $ javap -cp `find ~/.m2/repository/ -name 'guava-20.0.jar'` com.google.common.base.Verify
