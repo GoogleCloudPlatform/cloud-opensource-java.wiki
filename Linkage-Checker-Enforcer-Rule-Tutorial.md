@@ -1,3 +1,5 @@
+(status: draft)
+
 In this tutorial, you’ll learn how to apply the enforcer rule to statically detect Java diamond dependency conflicts using the enforcer rule. The target audience is Java developers who already know Maven command (`mvn`) and JDK 8.
 
 # Setup
