@@ -29,7 +29,10 @@ Now you have a Maven project with a diamond dependency conflict.
 
 (This section can be skipped if you just want to learn the enforcer rule.)
 
-Why did the `NoSuchMethodError` occur? Let’s look at dependency graph. Maven has built-in 'dependency' plugin to show the graph.
+Why did the `NoSuchMethodError` occur?
+
+## Dependency Graph
+Let’s look at dependency graph. Maven has built-in 'dependency' plugin to show the graph.
 
 ```
 $ mvn dependency:tree -Dverbose=true
@@ -63,7 +66,12 @@ $ mvn dependency:tree -Dverbose=true
 [INFO]       \- (io.opencensus:opencensus-api:jar:0.17.0:compile - omitted for duplicate)
 ```
 
-The output shows it selected `com.google.guava:guava:jar:20.0:compile`, which is a dependency of `com.google.api-client:google-api-client:jar:1.27.0:compile`. It also shows ` (com.google.guava:guava:jar:26.0-android:compile - omitted for conflict with 20.0)` as a dependency of `io.grpc:grpc-core:jar:1.17.1:compile`. The message "omitted for conflict with 20.0" means Maven did not picked up this version "26.0-android" in favor of version "20.0".
+The output shows it selected `com.google.guava:guava:jar:20.0:compile`, which is a dependency of `com.google.api-client:google-api-client:jar:1.27.0:compile`. It also shows ` (com.google.guava:guava:jar:26.0-android:compile - omitted for conflict with 20.0)` as a dependency of `io.grpc:grpc-core:jar:1.17.1:compile`. The message "omitted for conflict with 20.0" means Maven did not picked up this version "26.0-android" in favor of version "20.0". This process is called 'dependency mediation'. [Maven documentation on Transitive Dependencies](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#Transitive_Dependencies) explains:
+
+> Maven picks the "nearest definition". That is, it uses the version of the closest dependency to your project in the tree of dependencies. 
+
+
+# Difference between The Two Artifacts
 
 Next, let's check the difference between guava version 20.0 and 26.0-android.
 
@@ -81,10 +89,39 @@ Is `verify` method in class `com.google.common.base.Verify` that takes arguments
 package com.google.common.base;
 
 class Verify {
-  void verify(boolean arg0, String arg1, Object arg2) {...
+  void verify(boolean, String, Object) {...
 }
 ```
 
+`javap` command comes with JDK 8. The command lists all available methods in the class. Run the following command to find methods available in `Verify` class in 'guava-26.0-android.jar' in your Maven local repository.
+
+```
+$ javap -cp `find ~/.m2/repository/ -name 'guava-26.0-android.jar'` com.google.common.base.Verify
+Compiled from "Verify.java"
+public final class com.google.common.base.Verify {
+  public static void verify(boolean);
+  public static void verify(boolean, java.lang.String, java.lang.Object...);
+  public static void verify(boolean, java.lang.String, char);
+  public static void verify(boolean, java.lang.String, int);
+  public static void verify(boolean, java.lang.String, long)
+  public static void verify(boolean, java.lang.String, java.lang.Object);
+...
+```
+
+The 6th method is the method JVM failed to find in version 20.0. In fact, when you run javap command with guava-20.0.jar, you can confirm the method is not implemented in that version:
+
+```
+$ javap -cp `find ~/.m2/repository/ -name 'guava-20.0.jar'` com.google.common.base.Verify
+Compiled from "Verify.java"
+public final class com.google.common.base.Verify {
+  public static void verify(boolean);
+  public static void verify(boolean, java.lang.String, java.lang.Object...);
+  public static <T> T verifyNotNull(T);
+  public static <T> T verifyNotNull(T, java.lang.String, java.lang.Object...);
+}
+```
+
+In summary, the `NoSuchMethodError` occurred because `io.grpc:grpc-core:jar:1.17.1` wanted to use the missing method but Maven's dependency mediation algorithm picked up guava version 20.0 which does not have the method on `Verify` class.
 
 # Linkage Checker Enforcer Rule
 
