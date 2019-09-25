@@ -8,7 +8,7 @@
 
 # Jekyll for GitHub Pages
 
-https://jlbp.dev is running on GitHub Pages. Jekyll converts the markdown documents to the web site in your machine. Here are the steps to use Jekyll.
+https://jlbp.dev is running on GitHub Pages. [Jekyll](https://jekyllrb.com/docs/github-pages/) converts the markdown documents to the web site in your machine. Here are the steps to use Jekyll.
 
 Install Jekyll. 
 
