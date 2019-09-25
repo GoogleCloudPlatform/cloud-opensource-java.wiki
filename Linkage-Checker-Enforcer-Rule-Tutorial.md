@@ -16,6 +16,7 @@ The following commands assume that this `no-such-method-error-signature-mismatch
 Compile and run the project. You observe `NoSuchMethodError`:
 
 ```
+# in no-such-method-error-signature-mismatch directory
 $ mvn clean compile exec:java
 ...
 java.lang.NoSuchMethodError: com.google.common.base.Verify.verify(ZLjava/lang/String;Ljava/lang/Object;)V
@@ -102,11 +103,27 @@ The enforcer rule now shows only relevant errors for the project.
 
 # Fix the Linkage Error
 
-The `NoSuchMethodError` occurred because the two artifacts and their transitive dependencies are not compatible with each other. To fix the problem, you change the version of the XXX:
+The `NoSuchMethodError` occurred because the two artifacts and their transitive dependencies are not compatible with each other. To fix the problem, you change the version of the google-api-client:
 
 Run the linkage checker enforcer rule again. This time you don’t see the errors:
-Run the main class again. This time it succeeds to run:
 
 ```
 $ mvn verify
+...
+[INFO] --- maven-enforcer-plugin:3.0.0-M2:enforce (enforce-linkage-checker) @ no-such-method-error-example ---
+[INFO] No reachable error found
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+```
+
+Run the main class again. This time it succeeds to run without `NoSuchMethodError`:
+
+```
+$ mvn clean compile exec:java
+...
+[INFO] --- exec-maven-plugin:1.6.0:java (default-cli) @ no-such-method-error-example ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
 ```
