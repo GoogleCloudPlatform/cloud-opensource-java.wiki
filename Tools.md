@@ -8,7 +8,9 @@
 
 # Jekyll for GitHub Pages
 
-Installing Jekyll. 
+https://jlbp.dev is running on GitHub Pages. Developing HTML and CSS for the page requires to run Jekyll locally. Here is the steps to use Jekyll.
+
+Install Jekyll. 
 
 ```
 $ cd cloud-opensource-java/docs
@@ -22,9 +24,11 @@ Run Jekyll to serve GitHub pages locally.
 ```
 # In docs directory
 $ bundle exec jekyll serve
+...
+ Server address: http://127.0.0.1:4000
 ```
 
-Then access http://localhost:4000.
+Then access http://localhost:4000 to see the page:
 
 ![Jekyll serving GitHub Pages](https://user-images.githubusercontent.com/28604/65613092-66ce0b80-df83-11e9-99d6-4aa343c8e820.png)
 
