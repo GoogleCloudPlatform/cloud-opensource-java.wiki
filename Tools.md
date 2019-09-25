@@ -8,7 +8,7 @@
 
 # Jekyll for GitHub Pages
 
-https://jlbp.dev is running on GitHub Pages. Developing HTML and CSS for the page requires to run Jekyll locally. Here is the steps to use Jekyll.
+https://jlbp.dev is running on GitHub Pages. Jekyll converts the markdown documents to the web site in your machine. Here are the steps to use Jekyll.
 
 Install Jekyll. 
 
