@@ -69,7 +69,8 @@ Failed while checking class path. See above error report.
 Now you can detect `NoSuchMethodError`s in the project as part of the build.
 
 ## reportOnlyReachable flag
-You may notice that there are errors on seemingly irrelevant classes such as `javax.jms.QueueSession` and `javax.jms.TextMessage`. They come from libraries declare optional dependencies. The project might not use them. To filter errors on unused classes, you can set `reportOnlyReachable` flag to `true`.
+
+In the output of the previous step, you might notice that it showed errors on seemingly irrelevant classes such as `javax.jms.QueueSession` and `javax.jms.TextMessage`. They came from libraries declaring optional dependencies. The project might not use the classes. To filter errors on unused classes, you can set `reportOnlyReachable` flag to `true`.
 
 ```
   <LinkageCheckerRule
