@@ -21,12 +21,9 @@ specify dependency versions.
 
 ## Maven
 
-Conflicts can occur when multiple artifacts from a single library are
-part of a dependency tree, and Maven resolves different artifacts from
-that library to versions from different releases. The `libraries-bom`
-dictates consistent versions for all GCP orbit artifacts.
-
-You use the BOM like this:
+Import the BOM in the `dependencyManagement` section of your pom.xml.
+Include specific artifacts you depend on in the `dependencies` section
+but do not specify their version there.
 
 ```
   <dependencyManagement>
