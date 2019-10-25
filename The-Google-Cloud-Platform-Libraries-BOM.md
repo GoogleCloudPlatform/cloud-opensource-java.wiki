@@ -4,7 +4,7 @@ Google maintains several foundation libraries that can be used for
 very general purposes, which the GCP libraries also depend on. This
 document explains how to use Google Cloud Platform Libraries BOM
 to ensure your projects always have compatible versions of 
-these several hundred different .
+these several hundred different artifacts.
 
 These recommendations apply to the components of these libraries:
 
@@ -34,7 +34,7 @@ You use the BOM like this:
       <dependency>
         <groupId>com.google.cloud</groupId>
         <artifactId>libraries-bom</artifactId>
-        <version>2.6.0</version>
+        <version>2.7.0</version>
         <type>pom</type>
         <scope>import</scope>
        </dependency>
@@ -59,7 +59,7 @@ version of `google-cloud-storage` and `guava` are omitted.
 ## Gradle
 
 BOMs are supported by default in Gradle 5.x or later. Simply add a dependency on 
-`com.google.cloud:libraries-bom:2.6.0` or later and remove the version from the
+`com.google.cloud:libraries-bom:2.7.0` or later and remove the version from the
 dependency declarations of the artifacts build.grdle. 
 
 If you are using Gradle 4.x, add `enableFeaturePreview('IMPROVED_POM_SUPPORT')` to your `settings.gradle`.
