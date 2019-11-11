@@ -90,7 +90,7 @@ $ mvn verify
 
 ### Successful Result
 
-Successful checks should output no error.
+Successful checks output no error.
 
 ```
 [INFO] --- maven-enforcer-plugin:3.0.0-M2:enforce (enforce-linkage-checker) @ protobuf-java-util ---
@@ -100,7 +100,7 @@ Successful checks should output no error.
 
 ### Failed Result
 
-Failed checks should output the missing classes, fields, or methods and the referencing classes.
+Failed checks output the missing classes, fields, or methods and the referencing classes.
 
 ```
 [INFO] --- maven-enforcer-plugin:3.0.0-M2:enforce (enforce-linkage-checker) @ google-cloud-core-grpc ---
