@@ -1,5 +1,5 @@
 Linkage Checker Enforcer Rule verifies that the transitive dependency tree of `pom.xml` does not have
-any [linkage errors](../library-best-practices/glossary.md#types-of-conflicts-and-compatibility).
+any [linkage errors](https://jlbp.dev/glossary.html#linkage-error).
 
 ## Class path and dependencySection element
 
@@ -60,7 +60,7 @@ For a BOM project, set `dependencySection` element to `DEPENDENCY_MANAGEMENT`.
 ```
 
 To suppress linkage errors that are not [_reachable in the class reference graph_](
-../library-best-practices/glossary.md#class-reference-graph) from the classes in the direct
+https://jlbp.dev/glossary.html#class-reference-graph) from the classes in the direct
 dependencies of the project, set `reportOnlyReachable` element to `true`. (default: `false`).
 
 ```xml
