@@ -1,6 +1,6 @@
 Linkage Monitor works as a presubmit check in a GitHub repository to prevent open source libraries in the Google Cloud Java orbit (GAX, google-http-java-client, gRPC, etc.) from releasing versions that would introduce new linkage errors.
 
-A linkage error is a condition in which a "_class has some dependency on another class; however, the latter class has incompatibly changed after the compilation of the former class._" The inter-class dependency can be through a class literal, a field access, or a method invocation. Linkage errors encountered at runtime manifest as a subclass of LinkageError class, such as NoSuchMethodError, NoClassDefFoundError, and NoSuchFieldError.
+A linkage error is a condition in which a "_class has some dependency on another class; however, the latter class has incompatibly changed after the compilation of the former class._" [^1] The inter-class dependency can be through a class literal, a field access, or a method invocation. Linkage errors encountered at runtime manifest as a subclass of LinkageError class, such as NoSuchMethodError, NoClassDefFoundError, and NoSuchFieldError.
 
 For example, an argument could have been added to a public method between the version of a class file supplied at compile time and the version available in the runtime class path. A method could have been removed from a class, or a superclass might have been made final.
 
@@ -38,3 +38,4 @@ Any symbol that is not found or is not accessible is reported as a linkage error
 
 The linkage checker does not determine whether the code along that path is actually invoked, and does not check whether the references are guarded by other checks. Several known linkage errors that do not occur in actual fact -- e.g.because they are surrounded by an `if (classIsAvailable)` check or included in a try-catch block that handles the corresponding NoClassDefFoundError -- are special cased and not reported.
 
+[^1]: https://docs.oracle.com/javase/8/docs/api/java/lang/LinkageError.html
