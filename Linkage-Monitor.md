@@ -9,8 +9,8 @@ The linkage monitor presubmit check merges the code in the repository and the pu
 In more detail, the tool performs the following steps:
 
 1. Read the latest version of com.google.cloud:libraries-bom from Maven Central. 
-1. Build a class path containing the dependency elements of the BOM's dependencyManagement section and their non-test-scoped transitive dependencies.
-1. Check this class path for linkage errors and save the result.
+1. [Build a class path](#building-a-class-path-from-a-bom) containing the dependency elements of the BOM's dependencyManagement section and their non-test-scoped transitive dependencies.
+1. [Check this class path for linkage errors](#checking-a-class-path-for-linkage-errors) and save the result.
 1. Run `mvn clean install` in the checked-out directory to install Maven artifacts of the project.
 1. Create a modified version of the pom.xml from com.google.cloud:libraries-bom in which each dependency element in the dependencyManagement section is replaced by the artifacts installed in Step 4. 
 1. Find linkage errors in the modified BOM using the same procedure as in Step 2 and Step 3. Save the result.
