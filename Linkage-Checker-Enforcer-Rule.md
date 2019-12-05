@@ -27,7 +27,7 @@ Add the following plugin configuration to your `pom.xml`:
           <dependency>
             <groupId>com.google.cloud.tools</groupId>
             <artifactId>linkage-checker-enforcer-rules</artifactId>
-            <version>1.0.1</version>
+            <version>1.1.0</version>
           </dependency>
         </dependencies>
         <executions>
