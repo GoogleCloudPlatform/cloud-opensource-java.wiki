@@ -1,4 +1,4 @@
-Dependency Table (`com.google.cloud.tools.opensource.dependencies.DependencyTable`) creates a table listing dependencies across different Maven artifact and BOMs. The output is formatted in JIRA's table notation. The artifact and BOMs make columns, while groupID and artifactID of their dependencies make rows. Table cell has the version for the corresponding dependency of the artifact or BOM.
+Dependency Table (`com.google.cloud.tools.opensource.dependencies.DependencyTable`) creates a table that lists dependencies across different Maven artifact and BOMs. The output is formatted in JIRA's table notation. The artifact and BOMs make columns, while groupID and artifactID of their dependencies make rows. Table cell has the version for the corresponding dependency of the artifact or BOM.
 
 # Input
 The tool takes coordinates of Maven artifact and BOMs.
@@ -17,7 +17,7 @@ Screenshot of invocation via IntelliJ:
 
 ![image](https://user-images.githubusercontent.com/28604/71012792-a35e5e80-20bd-11ea-9500-e0cf96097601.png)
 
-## Output
+## Output of the example
 
 ```
 || ||org.apache.beam:beam-sdks-java-io-google-cloud-platform:2.15.0||org.apache.beam:beam-sdks-java-io-google-cloud-platform:2.16.0||com.google.cloud:libraries-bom:1.0.0||com.google.cloud:libraries-bom:2.0.0||com.google.cloud:libraries-bom:2.5.0||com.google.cloud:libraries-bom:3.1.0||
@@ -38,7 +38,7 @@ Screenshot of invocation via IntelliJ:
 (... omit ...)
 ```
 
-This format is JIRA's table format.
+Once this output pasted to a JIRA's issues, the table is formatted:
 
 ![image](https://user-images.githubusercontent.com/28604/71012929-dbfe3800-20bd-11ea-8274-a0267e37d5a4.png)
 
