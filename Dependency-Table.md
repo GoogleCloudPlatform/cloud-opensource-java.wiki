@@ -1,4 +1,4 @@
-Dependency Table (`com.google.cloud.tools.opensource.dependencies.DependencyTable`) creates a table to compare dependencies across different Maven artifact and BOMs. The output is formatted in JIRA's table notation.
+Dependency Table (`com.google.cloud.tools.opensource.dependencies.DependencyTable`) creates a table listing dependencies across different Maven artifact and BOMs. The output is formatted in JIRA's table notation. The artifact and BOMs make columns, while groupID and artifactID of their dependencies make rows. Table cell has the version for the corresponding dependency of the artifact or BOM.
 
 # Input
 The tool takes coordinates of Maven artifact and BOMs.
@@ -8,11 +8,10 @@ The tool takes coordinates of Maven artifact and BOMs.
 
 # Example
 
+This example compares dependencies of Maven artifact `org.apache.beam:beam-sdks-java-io-google-cloud-platform` version 2.15.0 and 2.16.0, and BOM `com.google.cloud:libraries-bom` version 1.0.0, 2.0.0, 2.5.0, and 3.1.0.
+
 ```
-DependencyTable -a
-org.apache.beam:beam-sdks-java-io-google-cloud-platform:2.15.0,org.apache.beam:beam-sdks-java-io-google-cloud-platform:2.16.0 \
-  -b
-com.google.cloud:libraries-bom:1.0.0,com.google.cloud:libraries-bom:2.0.0,com.google.cloud:libraries-bom:2.5.0,com.google.cloud:libraries-bom:3.1.0
+DependencyTable -a org.apache.beam:beam-sdks-java-io-google-cloud-platform:2.15.0,org.apache.beam:beam-sdks-java-io-google-cloud-platform:2.16.0 -b com.google.cloud:libraries-bom:1.0.0,com.google.cloud:libraries-bom:2.0.0,com.google.cloud:libraries-bom:2.5.0,com.google.cloud:libraries-bom:3.1.0
 ```
 Screenshot of invocation via IntelliJ:
 
