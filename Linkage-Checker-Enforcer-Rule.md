@@ -1,16 +1,5 @@
-Linkage Checker Enforcer Rule verifies that the transitive dependency tree of `pom.xml` does not have
+The Linkage Checker Enforcer Rule verifies that the transitive dependency tree of `pom.xml` does not have
 any [linkage errors](https://jlbp.dev/glossary.html#linkage-error).
-
-## Class path and dependencySection element
-
-The dependencySection element determines whether the rule checks the dependencies in
-the `dependencies` section or the `dependencyManagement` section.
-The following values are accepted:
-
-- `DEPENDENCIES` (default value): the rule checks the class path calculated from the project's
-  `dependencies` section.
-- `DEPENDENCY_MANAGEMENT`: the rule checks the class path calculated from the project's
-  `dependencyManagement` section.
 
 # Usage
 
@@ -22,7 +11,7 @@ Add the following plugin configuration to your `pom.xml`:
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-enforcer-plugin</artifactId>
-        <version>3.0.0-M2</version>
+        <version>3.0.0-M3</version>
         <dependencies>
           <dependency>
             <groupId>com.google.cloud.tools</groupId>
@@ -70,7 +59,7 @@ dependencies of the project, set `reportOnlyReachable` element to `true`. (defau
   </LinkageCheckerRule>
 ```
 
-If a violation should not fail the build, set `level` element to `WARN`:
+If a violation should not fail the build, set the `level` element to `WARN`:
 
 ```xml
   <LinkageCheckerRule
@@ -81,8 +70,7 @@ If a violation should not fail the build, set `level` element to `WARN`:
 
 ## Run
 
-Linkage Checker Enforcer Rule is bound to `verify` lifecycle. Run the enforcer rule by `mvn`
-command:
+The Linkage Checker Enforcer Rule is bound to the `verify` lifecycle:
 
 ```
 $ mvn verify
@@ -93,7 +81,7 @@ $ mvn verify
 Successful checks output no error.
 
 ```
-[INFO] --- maven-enforcer-plugin:3.0.0-M2:enforce (enforce-linkage-checker) @ protobuf-java-util ---
+[INFO] --- maven-enforcer-plugin:3.0.0-M3:enforce (enforce-linkage-checker) @ protobuf-java-util ---
 [INFO] No error found
 ```
 
@@ -103,11 +91,22 @@ Successful checks output no error.
 Failed checks output the missing classes, fields, or methods and the referencing classes.
 
 ```
-[INFO] --- maven-enforcer-plugin:3.0.0-M2:enforce (enforce-linkage-checker) @ google-cloud-core-grpc ---
+[INFO] --- maven-enforcer-plugin:3.0.0-M3:enforce (enforce-linkage-checker) @ google-cloud-core-grpc ---
 [ERROR] Linkage Checker rule found 21 reachable errors. Linkage error report:
 Class org.eclipse.jetty.npn.NextProtoNego is not found;
   referenced by 1 class file
     io.grpc.netty.shaded.io.netty.handler.ssl.JettyNpnSslEngine (grpc-netty-shaded-1.23.0.jar)
 ...
 ```
+
+## Class path and dependencySection element
+
+The `dependencySection` element determines whether the rule checks the dependencies in
+the `dependencies` section or the `dependencyManagement` section.
+The following values are accepted:
+
+- `DEPENDENCIES` (default value): the rule checks the class path calculated from the project's
+  `dependencies` section.
+- `DEPENDENCY_MANAGEMENT`: the rule checks the class path calculated from the project's
+  `dependencyManagement` section.
 
