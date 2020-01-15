@@ -1,5 +1,3 @@
-(status: draft)
-
 In this tutorial, you’ll learn how to apply the enforcer rule to statically detect Java diamond dependency conflicts using the enforcer rule. The target audience is Java developers who already know Maven command (`mvn`) and JDK 8.
 
 # Setup
@@ -36,11 +34,7 @@ Now you have a Maven project with a diamond dependency conflict.
 
 # Linkage Checker Enforcer Rule
 
-Apply Linkage Checker Enforcer Rule to the project by adding a `plugin` element to the pom.xml in `no-such-method-error-signature-mismatch` directory.
-
-See https://github.com/GoogleCloudPlatform/cloud-opensource-java/tree/master/enforcer-rules#usage for the content of the `plugin` element.
-
-Run the enforcer rule.
+The project already has the Linkage Checker Enforcer Rule in its `plugin` element to the pom.xml. Run the enforcer rule as below.
 
 ```
 # in no-such-method-error-signature-mismatch directory
