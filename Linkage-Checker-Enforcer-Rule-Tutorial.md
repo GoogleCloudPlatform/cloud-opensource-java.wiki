@@ -1,4 +1,4 @@
-In this tutorial, you’ll learn how to use the enforcer rule to statically detect Java diamond dependency conflicts. The target audience is Java developers who already know Git, Maven command (`mvn`) and JDK 8.
+In this tutorial, you’ll learn how to use the enforcer rule to statically detect Java diamond dependency conflicts. The target audience is Java developers who already know Git, Maven command (`mvn`), and JDK 8.
 
 # Setup
 
