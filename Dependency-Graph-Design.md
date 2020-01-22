@@ -1,6 +1,6 @@
 ## Definitions
 
-Artifact: an artifact is a resource in the Maven repository system that has Maven coordinates. An artifact has a  name, Maven coordinates, and a sequence of bytes. It is often instantiated as a file or a Web resource. However, the absolute and relative paths to the file, the created and modified times of the file, and other file system metadata are not part of the artifact. Furthermore, the same artifact can exist in many files and many file systems at the same time. Two copies of a resource with the same name, Maven coordinates, and bytes in two different repositories are the same artifact.
+Artifact: an artifact is a resource in the Maven repository system that has Maven coordinates. An artifact has a  name, Maven coordinates, and a sequence of bytes. It is often instantiated as a file or a Web resource. However, the absolute and relative paths to the file, the created and modified times of the file, and other file system metadata are not part of the artifact. Furthermore, the same artifact can exist in many files and many file systems at the same time. Two copies of a resource with the same name, Maven coordinates, and bytes in two different repositories are the same artifact. An artifact does not have dependencies. 
 
 Dependency
 
