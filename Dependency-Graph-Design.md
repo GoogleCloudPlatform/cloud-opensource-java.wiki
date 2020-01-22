@@ -2,7 +2,11 @@
 
 ### Artifact 
 
-An artifact is a resource in the Maven repository system that has Maven coordinates. An artifact has a  name, Maven coordinates, and a sequence of bytes. It is often instantiated as a file or a Web resource. However, the absolute and relative paths to the file, the created and modified times of the file, and other file system metadata are not part of the artifact. Furthermore, the same artifact can exist in many files and many file systems at the same time. Two copies of a resource with the same name, Maven coordinates, and bytes in two different repositories are the same artifact. An artifact does not have dependencies. 
+An artifact is a resource in the Maven repository system that has Maven coordinates. An artifact has a name, Maven coordinates, and a sequence of bytes. It is often instantiated as a file or a Web resource. However, the absolute and relative paths to the file, the created and modified times of the file, and other file system metadata are not part of the artifact. Furthermore, the same artifact can exist in many files and many file systems at the same time. Two copies of a resource with the same name, Maven coordinates, and bytes in two different repositories are the same artifact. An artifact does not have dependencies.
+
+The name is usually derived from the Maven coordinates and is fixed. The byte sequence is usually fixed after the artifact is first published. The notable exception to this are snapshot artifacts. Two artifacts are considered to be the same if they have the same coordinates, even if the name or the bytes have changed.
+
+TBD: do we even need to consider names here? 
 
 ### Maven Coordinates
 
@@ -16,8 +20,7 @@ Maven coordinates are a colon separated string that uniquely identifies a Maven 
 
 Two strings that are character by character identical identify the same artifact. Furthermore the classifier and packaging have the default values of the empty string and "jar" respectively if they're omitted.
 
-There is no guarantee that an artifact identified by syntactically correct Maven coordinates can be located or exists in any particular repositories. 
-
+There is no guarantee that an artifact identified by syntactically correct Maven coordinates can be located or exists in any particular repositories.
 
 ### Project Coordinates
 
