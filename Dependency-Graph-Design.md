@@ -36,6 +36,16 @@ A Maven artifact belongs to the project that has same Group ID, Artifact ID, and
 
 ### Dependency
 
+A dependency belongs to a project and is defined by a `dependency` element in the pom.xml.
+A dependency contains:
+
+* The group ID of a Maven project
+* The artifact ID of a Maven project
+* A version range
+* An ordered list of the dependencies of the project identified by the first three (TBD: how to consider ranges?)
+* A scope
+
+
 
 ### Project
 
