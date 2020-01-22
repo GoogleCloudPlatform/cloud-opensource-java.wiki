@@ -1,8 +1,12 @@
 ## Definitions
 
-Artifact: an artifact is a resource in the Maven repository system that has Maven coordinates. An artifact has a  name, Maven coordinates, and a sequence of bytes. It is often instantiated as a file or a Web resource. However, the absolute and relative paths to the file, the created and modified times of the file, and other file system metadata are not part of the artifact. Furthermore, the same artifact can exist in many files and many file systems at the same time. Two copies of a resource with the same name, Maven coordinates, and bytes in two different repositories are the same artifact. An artifact does not have dependencies. 
+### Artifact 
 
-Maven Coordinates: Maven coordinates are a colon separated string that uniquely identifies a Maven artifact. The exact syntax of the coordinates is defined by the [Maven Project's POM reference](https://maven.apache.org/pom.html#Maven_Coordinates). Maven coordinates contain up to five colon separated parts:
+An artifact is a resource in the Maven repository system that has Maven coordinates. An artifact has a  name, Maven coordinates, and a sequence of bytes. It is often instantiated as a file or a Web resource. However, the absolute and relative paths to the file, the created and modified times of the file, and other file system metadata are not part of the artifact. Furthermore, the same artifact can exist in many files and many file systems at the same time. Two copies of a resource with the same name, Maven coordinates, and bytes in two different repositories are the same artifact. An artifact does not have dependencies. 
+
+### Maven Coordinates
+
+Maven coordinates are a colon separated string that uniquely identifies a Maven artifact. The exact syntax of the coordinates is defined by the [Maven Project's POM reference](https://maven.apache.org/pom.html#Maven_Coordinates). Maven coordinates contain up to five colon separated parts:
 
 * Group ID
 * Artifact ID
@@ -12,8 +16,12 @@ Maven Coordinates: Maven coordinates are a colon separated string that uniquely 
 
 Two strings that are character by character identical identify the same artifact. Furthermore the classifier and packaging have the default values of the empty string and "jar" respectively if they're omitted.
 
+There is no guarantee that an artifact identified by syntactically correct Maven coordinates can be located or exists in any particular repositories. 
 
-Project Coordinates: Project coordinates are a colon separated string that uniquely identifies a Maven _project_. The exact syntax of the coordinates is defined by the [Maven Project's POM reference](https://maven.apache.org/pom.html#Maven_Coordinates). Project coordinates contain exactly three colon separated strings:
+
+### Project Coordinates
+
+Project coordinates are a colon separated string that uniquely identifies a Maven _project_. The exact syntax of the coordinates is defined by the [Maven Project's POM reference](https://maven.apache.org/pom.html#Maven_Coordinates). Project coordinates contain exactly three colon separated strings:
 
 * Group ID
 * Artifact ID
@@ -21,18 +29,32 @@ Project Coordinates: Project coordinates are a colon separated string that uniqu
 
 Two strings that are character by character identical identify the same project.
 
-Maven artifacts belong to the project that has same Group ID, Artifact ID, and version the artifact has. 
+A Maven artifact belongs to the project that has same Group ID, Artifact ID, and version that the artifact has. 
 
-Dependency
+### Dependency
 
 
-Project: a Maven project is defined by a pom.xml file. It has a single group ID, artifact ID, and version. It contains zero or more dependencies of the project. It also contains one or more artifacts. Most projects contain a single artifact. However a project can use different classifiers and packaging types to produce multiple artifacts. 
+### Project
 
-Dependency Graph
+A Maven project is defined by a pom.xml file. It has a single group ID, artifact ID, and version. It contains zero or more dependencies of the project, each of which is identified by a `dependency` element in the `dependencies` section of the pom.xml file. It also contains one or more artifacts. Most projects contain a single artifact. However a project can use different classifiers and packaging types to produce multiple artifacts. 
 
-Dependency Tree: there is no such thing. A Maven dependency graph is not a tree. It can and more often than not does contain cycles. 
+Projects also have various other metadata such as organization, copyright, issue tracker URL, developers, and more that we do not need to consider or model. 
 
-Classpath: an ordered list of jar files, zip files, and directories, each of which contains Java class files. Maven-repository-based Build tools such as Maven, Gradle, and Ivy use different algorithms to convert a dependency graph into a classpath. That is, there is not a unique classpath for each dependency graph. javac and the Java virtual machine only read the classpath and do not consider the dependency graph. 
+
+### effective POM????
+
+### pom.xml
+
+
+### Dependency Graph
+
+### Dependency Tree
+
+There is no such thing. A Maven dependency graph is not a tree. It can and more often than not does contain cycles. 
+
+### Classpath
+
+An ordered list of jar files, zip files, and directories, each of which contains Java class files. Maven-repository-based Build tools such as Maven, Gradle, and Ivy use different algorithms to convert a dependency graph into a classpath. That is, there is not a unique classpath for each dependency graph. javac and the Java virtual machine only read the classpath and do not consider the dependency graph. 
 
 ## Library Design (not yet implemented) 
 
