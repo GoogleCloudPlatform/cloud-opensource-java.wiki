@@ -16,7 +16,7 @@ Two strings that are character by character identical identify the same artifact
 Dependency
 
 
-Project
+Project: a Maven project is defined by a pom.xml file. It has a single group ID, artifact ID, and version. It contains zero or more dependencies of the project. It also contains one or more artifacts. Most projects contain a single artifact. However a project can use different classifiers and packaging types to produce multiple artifacts. 
 
 Dependency Graph
 
