@@ -24,17 +24,14 @@ Two strings that are character by character identical identify the same artifact
 
 There is no guarantee that an artifact identified by syntactically correct Maven coordinates can be located or exists in any particular repositories.
 
-### Project Coordinates
+### Maven Projects
 
-Project coordinates are a colon separated string that uniquely identifies a Maven _project_. The exact syntax of the coordinates is defined by the [Maven Project's POM reference](https://maven.apache.org/pom.html#Maven_Coordinates). Project coordinates contain exactly three colon separated strings:
+A Maven project is identified by a group ID and an artifact ID. A Maven artifact belongs to the project that has same group ID and artifact ID that the artifact has. 
 
-* Group ID
-* Artifact ID
-* Version
+Most projects have more than one version and many projects have more than one artifact in each version. 
+Each version of a project is defined in a pom.xml file. It has a single group ID, artifact ID, and version. It contains zero or more dependencies of the project, each of which is identified by a `dependency` element in the `dependencies` section of the pom.xml file. It also specifies one or more artifacts. Most projects contain a single artifact. However a project can use different classifiers and packaging types to produce multiple artifacts. 
 
-Two strings that are character by character identical identify the same project.
-
-A Maven artifact belongs to the project that has same Group ID, Artifact ID, and version that the artifact has. 
+Projects also have various other metadata such as organization, copyright, issue tracker URL, developers, and more that we do not need to consider or model. 
 
 ### Dependency
 
@@ -49,11 +46,6 @@ A dependency contains:
 
 
 
-### Project
-
-A Maven project is defined by a pom.xml file. It has a single group ID, artifact ID, and version. It contains zero or more dependencies of the project, each of which is identified by a `dependency` element in the `dependencies` section of the pom.xml file. It also contains one or more artifacts. Most projects contain a single artifact. However a project can use different classifiers and packaging types to produce multiple artifacts. 
-
-Projects also have various other metadata such as organization, copyright, issue tracker URL, developers, and more that we do not need to consider or model. 
 
 
 ### effective POM????
