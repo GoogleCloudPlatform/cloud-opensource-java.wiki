@@ -41,12 +41,13 @@ A dependency contains:
 * The group ID of a Maven project
 * The artifact ID of a Maven project
 * A version range
-* An ordered list of the dependencies of the project identified by the first three (TBD: how to consider ranges?)
-* A scope
+* A scope: compile (the default), runtime, provided, test, or system
+* A type, a string
+* An optional flag, boolean, defaults to false
 
+Our current code only handles single element version ranges though this could be expanded in the future.
 
-
-
+There is also a `systemPath` element that is rarely used and which we ignore. 
 
 ### effective POM????
 
