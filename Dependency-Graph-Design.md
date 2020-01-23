@@ -35,8 +35,7 @@ Projects also have various other metadata such as organization, copyright, issue
 
 ### Dependency
 
-A dependency belongs to a project and is defined by a `dependency` element in the pom.xml.
-A dependency contains:
+A dependency belongs to a specific version of a project. It is defined by a `dependency` element in that version's pom.xml. A dependency contains:
 
 * The group ID of a Maven project
 * The artifact ID of a Maven project
@@ -49,6 +48,7 @@ Our current code only handles single element version ranges though this could be
 
 There is also a `systemPath` element that is rarely used and which we ignore. 
 
+The dependencies of a project are ordered, and the order of dependencies can have significant effects on both the compile time and runtime classpaths. 
 ### effective POM????
 
 ### pom.xml
