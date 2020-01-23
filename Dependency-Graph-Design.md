@@ -56,6 +56,20 @@ The dependencies of a project are ordered, and the order of dependencies can hav
 
 ### Dependency Graph
 
+A dependency graph is built by starting with a specific Maven artifact identified by Maven coordinates. This is called the _root node_. 
+
+This is a directed graph. It does not contain self links unless a pom.xml is found that depends on itself. This would be an error in the pom but it can happen.
+
+The edges of each node (the dependencies) *are ordered*. That is the edges from a node are a list, not a set. 
+
+
+Parallel links are merged. 
+
+The full graph incl
+
+profiles????
+
+
 ### Dependency Tree
 
 There is no such thing. A Maven dependency graph is not a tree. It can and more often than not does contain cycles. 
