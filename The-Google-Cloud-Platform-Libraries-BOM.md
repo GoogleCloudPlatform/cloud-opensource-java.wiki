@@ -31,7 +31,7 @@ but do not specify their version there.
       <dependency>
         <groupId>com.google.cloud</groupId>
         <artifactId>libraries-bom</artifactId>
-        <version>3.5.0</version>
+        <version>4.0.0</version>
         <type>pom</type>
         <scope>import</scope>
        </dependency>
