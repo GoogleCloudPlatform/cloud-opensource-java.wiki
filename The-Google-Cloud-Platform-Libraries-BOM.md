@@ -92,8 +92,7 @@ In Maven,
       <dependency>
         <groupId>com.google.guava</groupId>
         <artifactId>guava</artifactId>
-        <!-- "-jre" for Java 8 or higher -->
-        <version>28.2-jre</version>
+        <version>28.2-jre</version>  <!-- "-jre" for Java 8 or higher -->
       </dependency>
     </dependencies>
     <dependencies>
