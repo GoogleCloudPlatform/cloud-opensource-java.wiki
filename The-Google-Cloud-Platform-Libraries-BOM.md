@@ -92,6 +92,7 @@ In Maven,
       <dependency>
         <groupId>com.google.guava</groupId>
         <artifactId>guava</artifactId>
+        <!-- "-jre" for Java 8 or higher -->
         <version>28.2-jre</version>
       </dependency>
     </dependencies>
@@ -107,7 +108,7 @@ In Gradle,
 ```
 dependencies {
   constraints {
-    api 'com.google.guava:guava:28.2-jre'
+    api 'com.google.guava:guava:28.2-jre' // "-jre" for Java 8 or higher
   }
   api platform('com.google.cloud:libraries-bom:4.1.0')
   ...
