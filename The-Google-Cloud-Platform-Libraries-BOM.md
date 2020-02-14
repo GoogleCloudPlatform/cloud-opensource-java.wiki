@@ -69,6 +69,51 @@ dependencies {
 }
 ```
 
+For more details, refer to [Gradle: The Java Platform Plugin](https://docs.gradle.org/current/userguide/java_platform_plugin.html).
+
+## Guava Versions "-jre" or "-android"
+
+Google's Guava provides two flavors of releases.
+One with "-jre" for Java 8 runtime that supports lambda functions and streams.
+Another flavor with "-android" suffix supports Java 7 runtime.
+
+Google Cloud Platform Libraries BOM contains Guava with "-android" flavor
+to ensure that the BOM works in old platforms.
+However, this means the version of Guava in the BOM does not have some
+methods that are intended for Java 8 lambda functions.
+
+If your project and libraries are intended to run Java 8 and requiring Guava's
+lambda/stream support, you may want to override Guava version to "-jre" suffix.
+
+In Maven,
+```
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>28.2-jre</version>
+      </dependency>
+    </dependencies>
+    <dependencies>
+      <dependency>
+        <groupId>com.google.cloud</groupId>
+        <artifactId>libraries-bom</artifactId>
+        ...
+  </dependencyManagement>
+```
+
+In Gradle,
+```
+dependencies {
+  constraints {
+    api 'com.google.guava:guava:28.2-jre'
+  }
+  api platform('com.google.cloud:libraries-bom:4.1.0')
+  ...
+}
+```
+
 ## Intrinsic conflicts
 
 It is possible for GCP open source Java libraries to have conflicts
