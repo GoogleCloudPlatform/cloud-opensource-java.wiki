@@ -69,7 +69,8 @@ dependencies {
 }
 ```
 
-For more details, refer to [Gradle: The Java Platform Plugin](https://docs.gradle.org/current/userguide/java_platform_plugin.html).
+For more details, refer to [Gradle: Importing Maven BOMs](
+https://docs.gradle.org/current/userguide/platforms.html#sub:bom_import) documentation.
 
 ## Guava Versions "-jre" or "-android"
 
