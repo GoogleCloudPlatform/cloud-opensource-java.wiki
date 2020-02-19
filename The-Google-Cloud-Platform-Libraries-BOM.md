@@ -69,8 +69,11 @@ dependencies {
 }
 ```
 
-For more details, refer to [Gradle: Importing Maven BOMs](
-https://docs.gradle.org/current/userguide/platforms.html#sub:bom_import) documentation.
+For more details for Gradle 5.x or higher, refer to [Gradle: Importing Maven BOMs](
+https://docs.gradle.org/current/userguide/platforms.html#sub:bom_import).
+
+For Gradle 4 example, refer to [Gradle 4.6 Release Notes: BOM import](
+https://docs.gradle.org/4.6/release-notes.html#bom-import).
 
 ## Guava Versions "-jre" or "-android"
 
@@ -114,6 +117,8 @@ dependencies {
   ...
 }
 ```
+
+
 
 ## Intrinsic conflicts
 
