@@ -77,17 +77,18 @@ https://docs.gradle.org/4.6/release-notes.html#bom-import).
 
 ## Guava Versions "-jre" or "-android"
 
-Google's Guava provides two flavors of releases.
+Google's Guava has release two flavors of artifacts.
 One with "-jre" for Java 8 runtime that supports lambda functions and streams.
-Another flavor with "-android" suffix supports Java 7 runtime.
+The other flavor with "-android" suffix supports Java 7 runtime.
 
 Google Cloud Platform Libraries BOM contains Guava with "-android" flavor
 to ensure that the BOM works in old platforms.
 However, this means the version of Guava in the BOM does not have some
-methods that are intended for Java 8 lambda functions.
+methods that are intended for Java 8 lambda functions, such as
+`ImmutableList.toImmutableList()`.
 
 If your project and libraries are intended to run Java 8 and requiring Guava's
-lambda/stream support, you may want to override Guava version to "-jre" suffix.
+lambda/stream support, you may want to explicitly set Guava version with "-jre" suffix.
 
 In Maven,
 ```
