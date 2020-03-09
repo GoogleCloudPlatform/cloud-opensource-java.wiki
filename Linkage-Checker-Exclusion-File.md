@@ -1,3 +1,5 @@
+(This capability is not yet released)
+
 A Linkage Checker exclusion file is an XML file to specify exclusion rules for linkage errors.
 
 A linkage error is an invalid reference from a class to a symbol in another class. A symbol may be a class,  a method, or a field. We call the referencing class “source”, and the referenced symbol as “target”. The relationship is illustrated below. The allow indicates an invalid reference from a source class to a target symbol.
