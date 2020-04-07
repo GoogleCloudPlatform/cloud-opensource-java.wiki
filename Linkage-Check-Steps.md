@@ -25,7 +25,7 @@ Each map entry represents a reference from one Java class file to a symbol.
 
 # 3. Validate the References
 
-Linkage Checker validates the references to get Linkage Errors. `Multimap<SymbolProblem, ClassFile>` represents the errors. It's a many-to-many relationship between `ClassFile`s and `Symbol`s.
+Linkage Checker validates the references to get Linkage Errors. `Multimap<SymbolProblem, ClassFile>` represents the errors. It's many-to-many relationship between `ClassFile`s and `SymbolProblem`s.
 
 ```
 SymbolProblem:
