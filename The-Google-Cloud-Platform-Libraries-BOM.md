@@ -17,7 +17,8 @@ These recommendations apply to the components of these libraries:
 To ensure that your own project uses compatible versions of these
 libraries and all their component artifacts,
 import `com.google.cloud:libraries-bom` and use that to
-specify dependency versions.
+specify dependency versions.  Be sure to remove any versions
+that had been previously set!
 
 ## Maven
 
