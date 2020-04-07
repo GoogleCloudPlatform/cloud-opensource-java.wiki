@@ -2,17 +2,17 @@
 
 # 1. Get Class Path
 
-A class path is `List<ClassPathEntry>`.
+From list of Maven artifacts or a BOM, ClassPathBuilder generates a class path, `List<ClassPathEntry>`. Alternatively you can provide JAR files without Maven artifacts.
 
 ```
 ClassPathEntry:
   Path jar
-  Artifact artifact (optional)
+  Artifact artifact (null if it's non-artifact JAR)
 ```
 
 # 2. Get References
 
-Given `List<ClassPathEntry>`, LinkageChecker builds `SymbolReferenceMaps`:
+Given `List<ClassPathEntry>`, LinkageChecker builds `SymbolReferenceMaps` by reading class files in them:
 
 ```
 SymbolReferenceMaps:
