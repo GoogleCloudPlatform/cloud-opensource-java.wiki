@@ -2,7 +2,7 @@
 
 # 1 Get Class Path
 
-A class path is List<ClassPathEntry>
+A class path is `List<ClassPathEntry>`.
 
 ```
 ClassPathEntry:
@@ -12,13 +12,18 @@ ClassPathEntry:
 
 # 2. Get References
 
+LinkageChecker builds `SymbolReferenceMaps`:
+
+```
+SymbolReferenceMaps:
+  Multimap<ClassFile, ClassSymbol>  classToClassSymbols;
+  Multimap<ClassFile, MethodSymbol> classToMethodSymbols;
+  Multimap<ClassFile, FieldSymbol>  classToFieldSymbols;
+```
 
 # 3. Validate the References
 
-
-
-
-# 4. Get Linkage Errors
+Linkage Checker validates the references to get Linkage Errors.
 
 Linkage errors are `Multimap<SymbolProblem, ClassFile>`
 
