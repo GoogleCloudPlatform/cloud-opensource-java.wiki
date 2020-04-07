@@ -1,6 +1,6 @@
 
 
-# 1 Get Class Path
+# 1. Get Class Path
 
 A class path is `List<ClassPathEntry>`.
 
