@@ -21,7 +21,7 @@ The exclusion file is an XML file (See a complete example file is in Example).  
 - Method and Field elements have “className” attribute.
 
 
-# Default Exclusion Rules:
+# Default Exclusion Rules
 
 By default, Linkage Checker uses exclusion rules in [linkage-checker-exclusion-default.xml](https://github.com/GoogleCloudPlatform/cloud-opensource-java/blob/master/dependencies/src/main/resources/linkage-checker-exclusion-default.xml)
 
