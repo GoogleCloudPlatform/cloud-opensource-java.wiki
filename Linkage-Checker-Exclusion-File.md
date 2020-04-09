@@ -1,5 +1,3 @@
-(This capability is not yet released)
-
 A Linkage Checker exclusion file is an XML file to specify exclusion rules for linkage errors.
 
 A linkage error is an invalid reference from a class to a symbol in another class. A symbol may be a class,  a method, or a field. We call the referencing class “source”, and the referenced symbol as “target”. The relationship is illustrated below. The allow indicates an invalid reference from a source class to a target symbol.
@@ -12,13 +10,18 @@ The exclusion file is an XML file (See a complete example file is in Example).  
 ## Elements
 
 - A LinkageCheckerFilter element has zero or more LinkageError elements.
-- A LinkageError element has at least one of Target element and Source element.
-- A Target element has one Artifact, Package, Class, Method, and Field elements.
-- A Source element has one Artifact, Package, and Class elements.
+- A LinkageError element has at least one of Target element and Source element. It also has optional Reason element.
+- A Target element has one Package, Class, Method, and Field elements.
+- A Source element has one Package, and Class elements.
+- A Reason element has explanation to suppress the linkage error.
 
 ## Attributes
 
-- An Artifact element has “coordinates” attribute.
 - Package, Class, Method, and Field elements have “name” attribute.
 - Method and Field elements have “className” attribute.
+
+
+# Default exclusion rules:
+
+By default, Linkage Checker has exclusion rules in [linkage-checker-exclusion-default.xml](https://github.com/GoogleCloudPlatform/cloud-opensource-java/blob/master/dependencies/src/main/resources/linkage-checker-exclusion-default.xml)
 
