@@ -4,6 +4,8 @@ A linkage error is an invalid reference from a class to a symbol in another clas
 
 ![References from source class to target symbol](https://user-images.githubusercontent.com/28604/76222273-c302b000-61f0-11ea-85cd-746ef0cf5624.png)
 
+For the example usage of this file, refer to Default Exclusion Rules section.
+
 # Format
 The exclusion file is an XML file (See a complete example file is in Example).  Its top-level element is LinkageCheckerFilter.
 
@@ -13,7 +15,7 @@ The exclusion file is an XML file (See a complete example file is in Example).  
 - A LinkageError element has at least one of Target element and Source element. It also has optional Reason element.
 - A Target element has one Package, Class, Method, and Field elements.
 - A Source element has one Package, and Class elements.
-- A Reason element has explanation to suppress the linkage error.
+- A Reason element has a text node to explain why it is fine to suppress the linkage error.
 
 ## Attributes
 
@@ -23,5 +25,4 @@ The exclusion file is an XML file (See a complete example file is in Example).  
 
 # Default Exclusion Rules
 
-By default, Linkage Checker uses exclusion rules in [linkage-checker-exclusion-default.xml](https://github.com/GoogleCloudPlatform/cloud-opensource-java/blob/master/dependencies/src/main/resources/linkage-checker-exclusion-default.xml)
-
+By default, Linkage Checker uses exclusion rules in [linkage-checker-exclusion-default.xml](https://github.com/GoogleCloudPlatform/cloud-opensource-java/blob/master/dependencies/src/main/resources/linkage-checker-exclusion-default.xml).
