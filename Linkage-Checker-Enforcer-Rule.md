@@ -59,6 +59,15 @@ dependencies of the project, set `reportOnlyReachable` element to `true`. (defau
   </LinkageCheckerRule>
 ```
 
+To suppress linkage errors using [Linkage Checker Exclusion File](https://github.com/GoogleCloudPlatform/cloud-opensource-java/wiki/Linkage-Checker-Exclusion-File), set `exclusionFile` element to the exclusion file.
+
+```
+  <LinkageCheckerRule
+      implementation="com.google.cloud.tools.dependencies.enforcer.LinkageCheckerRule">
+      <exclusionFilterFile>linkage-checker-exclusion-rules.xml</exclusionFilterFile>
+  </LinkageCheckerRule>
+```
+
 If a violation should not fail the build, set the `level` element to `WARN`:
 
 ```xml
