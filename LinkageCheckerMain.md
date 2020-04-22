@@ -10,7 +10,7 @@ The tool requires one of the following options to build a class path.
 
 ## Reachability Analysis
 
-If you specify '-r' option to show linkage errors that are only reachable from entry point classes in terms of class reference graph. For the detail of reachability analysis, please refer to [Class reference graph in JLBP Glossary](https://jlbp.dev/glossary).
+Sometimes, Linkage Checker reports irrelevant linkage errors from the classes your project never touch. To avoid such noise, you can use `-r` option to show linkage errors that are only _reachable from entry point classes_ in terms of class reference graph. For the detail of reachability analysis, please refer to [Class reference graph in JLBP Glossary](https://jlbp.dev/glossary).
 
 ## Exclusion Files
 
