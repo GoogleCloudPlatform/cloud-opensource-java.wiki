@@ -18,3 +18,10 @@ You can use exclusion files to control linkage errors. For the detail of Linkage
 
 - `-e <input exclusion file>`: Use this option to filter out linkage errors by the exclusion file. 
 - `-o <output exclusion file>`: Use this option to output linkage errors into exclusion file format. This option is useful to create a baseline of linkage errors when comparing a change in dependencies.
+
+## Repositories
+
+The following options controls its interaction with Maven repositories when building a class path from Maven artifacts (`-a` or `-b` option).
+
+- `-m` to add Maven repository to search when resolving dependencies of Maven artifacts.
+- `-nm` to avoid using default Maven Central repository.
