@@ -6,7 +6,7 @@ The tool requires one of the following options to build a class path.
 
 - `-b <BOM coordinates>` creates a class path from content of a BOM and their dependencies.
 - `-a <artifact1,artifact2,artifact3...>` creates a class path from the list of Maven artifact coordinates and their dependencies.
-- `-j <jar1,jar2,jar3...>` takes a list of JAR files.
+- `-j <jar1,jar2,jar3...>` creates a class path consists of the list of JAR files.
 
 ## Reachability Analysis
 
