@@ -1,6 +1,6 @@
 `com.google.cloud.tools.opensource.classpath.LinkageCheckerMain` is a utility class to run Linkage Checker without depending on Maven enforcer rule plugin.
 
-The class is in Maven artifact [`com.google.cloud.tools/dependencies`](https://search.maven.org/artifact/com.google.cloud.tools/dependencies). You'll need to use a tool to resolve its dependencies such as Maven or Gradle. For using it with Gradle, please refer to [Linkage Checker with Gradle page](https://github.com/GoogleCloudPlatform/cloud-opensource-java/wiki/Linkage-Checker-with-Gradle)
+The class is in Maven artifact [`com.google.cloud.tools:dependencies`](https://search.maven.org/artifact/com.google.cloud.tools/dependencies). To use this class you need to resolve its dependencies such as Maven or Gradle. For using it with Gradle, please refer to [Linkage Checker with Gradle page](https://github.com/GoogleCloudPlatform/cloud-opensource-java/wiki/Linkage-Checker-with-Gradle)
 
 ## Class path
 
