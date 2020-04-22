@@ -2,6 +2,8 @@
 
 The class is in Maven artifact [`com.google.cloud.tools:dependencies`](https://search.maven.org/artifact/com.google.cloud.tools/dependencies). To use this class you need to resolve its dependencies using a build tool such as Maven or Gradle. For using it with Gradle, please refer to [Linkage Checker with Gradle page](https://github.com/GoogleCloudPlatform/cloud-opensource-java/wiki/Linkage-Checker-with-Gradle)
 
+# Options
+
 ## Class path
 
 The tool requires one of the following options to build a class path.
