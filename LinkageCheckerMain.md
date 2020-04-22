@@ -1,0 +1,20 @@
+`com.google.cloud.tools.opensource.classpath.LinkageCheckerMain` is a utility class to run Linkage Checker without depending on Maven enforcer rule plugin.
+
+## Class path
+
+The tool requires one of the following options to build a class path.
+
+- `-b <BOM coordinates>` creates a class path from content of a BOM and their dependencies.
+- `-a <artifact1,artifact2,artifact3...>` creates a class path from the list of Maven artifact coordinates and their dependencies.
+- `-j <jar1,jar2,jar3...>` takes a list of JAR files.
+
+## Reachability Analysis
+
+If you specify '-r' option to show linkage errors that are only reachable from entry point classes in terms of class reference graph. For the detail of reachability analysis, please refer to [Class reference graph in JLBP Glossary](https://jlbp.dev/glossary).
+
+## Exclusion Files
+
+You can use exclusion files to control linkage errors. For the detail of Linkage Checker's exclusion files, please refer to [its document](https://github.com/GoogleCloudPlatform/cloud-opensource-java/wiki/Linkage-Checker-Exclusion-File).
+
+- `-e <input exclusion file>`: Use this option to filter out linkage errors by the exclusion file. 
+- `-o <output exclusion file>`: Use this option to output linkage errors into exclusion file format. This option is useful to create a baseline of linkage errors when comparing a change in dependencies.
