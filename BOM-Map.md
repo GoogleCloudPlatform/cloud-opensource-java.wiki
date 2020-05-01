@@ -17,8 +17,8 @@ def BomMap gcpBom = BomMap.read("com.google.cloud:libraries-bom:5.2.0")
 
 
 dependencies {
-  compile "com.google.guava:guava:${gcpBom['guava']}"
   compile "com.google.api:gax:${gcpBom['gax']}"
+  compile "com.google.guava:guava:${gcpBom['guava']}"
   compile "io.grpc:grpc-core:${gcpBom['grpc-core']}"
   compile "com.google.http-client:google-http-client:${gcpBom['google-http-client']}"
 }
