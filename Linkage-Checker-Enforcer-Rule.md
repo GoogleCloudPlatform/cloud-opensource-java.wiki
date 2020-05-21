@@ -119,3 +119,6 @@ The following values are accepted:
 - `DEPENDENCY_MANAGEMENT`: the rule checks the class path calculated from the project's
   `dependencyManagement` section.
 
+# Requirement
+
+This enforcer rule requires Maven 3.6.0 or later and Java 8.
