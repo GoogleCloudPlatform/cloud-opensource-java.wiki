@@ -39,6 +39,8 @@ Add the following plugin configuration to your `pom.xml`:
    ...
 ```
 
+## Configuration
+
 For a BOM project, set `dependencySection` element to `DEPENDENCY_MANAGEMENT`.
 
 ```xml
