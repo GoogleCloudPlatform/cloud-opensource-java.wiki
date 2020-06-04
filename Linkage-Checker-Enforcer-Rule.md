@@ -70,7 +70,7 @@ To suppress linkage errors using [Linkage Checker Exclusion File](https://github
   </LinkageCheckerRule>
 ```
 
-If a violation should not fail the build, set the `level` element to `WARN`:
+If you want violations not to fail the build, set the `level` element to `WARN`:
 
 ```xml
   <LinkageCheckerRule
