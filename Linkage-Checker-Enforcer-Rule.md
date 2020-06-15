@@ -68,7 +68,7 @@ To suppress linkage errors using [Linkage Checker Exclusion File](https://github
 ```xml
   <LinkageCheckerRule
       implementation="com.google.cloud.tools.dependencies.enforcer.LinkageCheckerRule">
-      <exclusionFilterFile>linkage-checker-exclusion-rules.xml</exclusionFilterFile>
+      <exclusionFile>linkage-checker-exclusion-rules.xml</exclusionFile>
   </LinkageCheckerRule>
 ```
 
