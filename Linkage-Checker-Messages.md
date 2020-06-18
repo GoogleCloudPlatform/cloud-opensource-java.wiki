@@ -13,11 +13,13 @@ Class com.jcraft.jzlib.JZlib is not found;
     io.grpc.netty.shaded.io.netty.handler.codec.compression.JZlibDecoder (io.grpc:grpc-netty-shaded:1.28.1)
 ```
 
-# XXX's field YYY is not found
+The diagram below illustrates the invalid references marked as red.
 
+<img width="533" alt="Screen Shot 2020-06-18 at 11 14 30" src="https://user-images.githubusercontent.com/28604/85038690-e70d5000-b154-11ea-8fff-8ac3b5c420ae.png">
 
+# (`<artifact>`) XXX's field YYY is not found
 
-This message indicates that the class XXX is the class path does not have the field YYY, while some classes have references to the field.
+This message indicates that the class XXX in `<artifact>` does not have the field YYY, while some classes have references to the field.
 
 Example message:
 ```
@@ -25,4 +27,8 @@ Example message:
   referenced by 1 class file
     io.grpc.grpclb.GrpclbConstants (io.grpc:grpc-grpclb:1.28.1)
 ```
+
+The diagram below illustrates the invalid references from the `io.grpc.grpclb.GrpclbConstants` to the missing field.
+
+<img width="517" alt="Screen Shot 2020-06-18 at 11 22 07" src="https://user-images.githubusercontent.com/28604/85039664-f50fa080-b155-11ea-9313-7082c874a9d5.png">
 
