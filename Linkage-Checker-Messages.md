@@ -17,6 +17,8 @@ The diagram below illustrates the invalid references marked as red.
 
 <img width="533" alt="Screen Shot 2020-06-18 at 11 14 30" src="https://user-images.githubusercontent.com/28604/85038690-e70d5000-b154-11ea-8fff-8ac3b5c420ae.png">
 
+At runtime, the invalid references may cause `NoClassDefFoundError`.
+
 # (`<artifact>`) XXX's field YYY is not found
 
 This message indicates that the class XXX in `<artifact>` does not have the field  YYY , while some classes have references to the field.
@@ -32,7 +34,10 @@ The diagram below illustrates the invalid references from the `io.grpc.grpclb.Gr
 
 <img width="517" alt="Screen Shot 2020-06-18 at 11 22 07" src="https://user-images.githubusercontent.com/28604/85039664-f50fa080-b155-11ea-9313-7082c874a9d5.png">
 
+At runtime, the invalid references may cause `NoSuchFieldError`.
+
 # (`<artifact>`) XXX's method YYY is not found
 
 This error is the same as the previous section of the missing fields but for missing methods.
 
+At runtime, the invalid references may cause `NoSuchMethodError`.
