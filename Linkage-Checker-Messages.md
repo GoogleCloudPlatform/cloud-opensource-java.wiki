@@ -34,5 +34,5 @@ The diagram below illustrates the invalid references from the `io.grpc.grpclb.Gr
 
 # (`<artifact>`) XXX's method YYY is not found
 
-This error is the same as the previous section for the missing fields but for missing methods.
+This error is the same as the previous section of the missing fields but for missing methods.
 
