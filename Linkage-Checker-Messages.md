@@ -19,7 +19,7 @@ The diagram below illustrates the invalid references marked as red.
 
 # (`<artifact>`) XXX's field YYY is not found
 
-This message indicates that the class XXX in `<artifact>` does not have the field YYY, while some classes have references to the field.
+This message indicates that the class XXX in `<artifact>` does not have the field  YYY , while some classes have references to the field.
 
 Example message:
 ```
@@ -31,4 +31,8 @@ Example message:
 The diagram below illustrates the invalid references from the `io.grpc.grpclb.GrpclbConstants` to the missing field.
 
 <img width="517" alt="Screen Shot 2020-06-18 at 11 22 07" src="https://user-images.githubusercontent.com/28604/85039664-f50fa080-b155-11ea-9313-7082c874a9d5.png">
+
+# (`<artifact>`) XXX's method YYY is not found
+
+This error is the same as the previous section for the missing fields but for missing methods.
 
