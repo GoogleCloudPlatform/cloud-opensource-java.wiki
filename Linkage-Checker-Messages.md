@@ -17,6 +17,7 @@ Class com.jcraft.jzlib.JZlib is not found;
 
 This message indicates that the class XXX is the class path does not have the field YYY, while some classes have references to the field.
 
+Example message:
 ```
 (io.grpc:grpc-core:1.29.0) io.grpc.internal.GrpcAttributes's field ATTR_LB_ADDRS is not found;
   referenced by 1 class file
