@@ -5,9 +5,12 @@ This message indicates that the class XXX is not found in the class path while s
 Example message:
 
 ```
-Class com.ning.compress.lzf.LZFChunk is not found;
-  referenced by 1 class file
-    io.grpc.netty.shaded.io.netty.handler.codec.compression.LzfEncoder (io.grpc:grpc-netty-shaded:1.30.0)
+Class com.jcraft.jzlib.JZlib is not found;
+  referenced by 4 class files
+    io.grpc.netty.shaded.io.netty.handler.codec.spdy.SpdyHeaderBlockJZlibEncoder (io.grpc:grpc-netty-shaded:1.28.1)
+    io.grpc.netty.shaded.io.netty.handler.codec.compression.JZlibEncoder (io.grpc:grpc-netty-shaded:1.28.1)
+    io.grpc.netty.shaded.io.netty.handler.codec.compression.ZlibUtil (io.grpc:grpc-netty-shaded:1.28.1)
+    io.grpc.netty.shaded.io.netty.handler.codec.compression.JZlibDecoder (io.grpc:grpc-netty-shaded:1.28.1)
 ```
 
 # XXX's field YYY is not found
