@@ -15,6 +15,8 @@ Class com.jcraft.jzlib.JZlib is not found;
 
 # XXX's field YYY is not found
 
+
+
 This message indicates that the class XXX is the class path does not have the field YYY, while some classes have references to the field.
 
 Example message:
