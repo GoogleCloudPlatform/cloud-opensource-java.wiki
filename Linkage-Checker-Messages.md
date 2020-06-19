@@ -21,7 +21,8 @@ The diagram below illustrates the invalid references marked as red.
 
 <img width="533" alt="Screen Shot 2020-06-18 at 11 14 30" src="https://user-images.githubusercontent.com/28604/85038690-e70d5000-b154-11ea-8fff-8ac3b5c420ae.png">
 
-At runtime, the invalid references may cause `NoClassDefFoundError`.
+At runtime, the invalid references may cause `NoClassDefFoundError`. The Java Diamond Dependency conflict, insufficient dependency declaration in POM files, and shading of dependencies into one JAR file are the primary causes of this invalid references.
+
 
 If you want to suppress the error, use [Linkage Checker Exclusion File](https://github.com/GoogleCloudPlatform/cloud-opensource-java/wiki/Linkage-Checker-Exclusion-File) to specify the references:
 
@@ -77,8 +78,7 @@ The diagram below illustrates the invalid references from the `io.grpc.grpclb.Gr
 
 <img width="517" alt="Screen Shot 2020-06-18 at 11 22 07" src="https://user-images.githubusercontent.com/28604/85039664-f50fa080-b155-11ea-9313-7082c874a9d5.png">
 
-At runtime, the invalid references may cause `NoSuchFieldError`.
-
+At runtime, the invalid references may cause `NoSuchFieldError`. The Java Diamond Dependency conflict is the primary cause of this invalid references.
 
 If you want to suppress the error, use [Linkage Checker Exclusion File](https://github.com/GoogleCloudPlatform/cloud-opensource-java/wiki/Linkage-Checker-Exclusion-File) to specify the references:
 
