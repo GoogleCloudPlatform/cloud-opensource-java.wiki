@@ -77,11 +77,6 @@ The diagram below illustrates the invalid references from the `io.grpc.grpclb.Gr
 
 At runtime, the invalid references may cause `NoSuchFieldError`.
 
-# (`<artifact>`) XXX's method YYY is not found
-
-This error is the same as the previous section of the missing fields but for missing methods.
-
-At runtime, the invalid references may cause `NoSuchMethodError`.
 
 If you want to suppress the error, use [Linkage Checker Exclusion File](https://github.com/GoogleCloudPlatform/cloud-opensource-java/wiki/Linkage-Checker-Exclusion-File) to specify the references:
 
@@ -97,3 +92,9 @@ If you want to suppress the error, use [Linkage Checker Exclusion File](https://
   </LinkageError>
 </LinkageCheckerFilter>
 ```
+
+# (`<artifact>`) XXX's method YYY is not found
+
+This error is the same as the previous section of the missing fields but for missing methods.
+
+At runtime, the invalid references may cause `NoSuchMethodError`.
