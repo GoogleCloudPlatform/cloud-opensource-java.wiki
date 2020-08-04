@@ -35,4 +35,11 @@ Then access http://localhost:4000 to see the page:
 ![Jekyll serving GitHub Pages](https://user-images.githubusercontent.com/28604/65613092-66ce0b80-df83-11e9-99d6-4aa343c8e820.png)
 
 
+# Integration Test for the Enforcer Rule
+
+Maven invoker plugin takes an option to specify the directory of the test.
+
+```
+mvn clean install -Dmaven.test.skip -Dinvoker.test=fail-build-for-linkage-errors
+```
 
