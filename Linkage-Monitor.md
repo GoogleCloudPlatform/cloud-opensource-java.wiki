@@ -12,7 +12,7 @@ In more detail, the tool performs the following steps:
 1. Read the latest version of com.google.cloud:libraries-bom from Maven Central. 
 1. [Build a class path](#building-a-class-path-from-a-bom) containing the dependency elements of the BOM's dependencyManagement section and their non-test-scoped transitive dependencies.
 1. [Check this class path for linkage errors](#checking-a-class-path-for-linkage-errors) and save the result.
-1. Create a modified version of the pom.xml from com.google.cloud:libraries-bom in which each dependency element in the dependencyManagement section is replaced by the artifacts installed in Step 1. 
+1. Create a modified version of the pom.xml from com.google.cloud:libraries-bom in which each dependency element in the dependencyManagement section is replaced by the artifacts installed in Step 1. To get the list artifacts, it scans the current working directory for "pom.xml" files.
 1. Find linkage errors in the modified BOM using the same procedure as in Step 3 and Step 4. Save the result.
 1. Compare the linkage errors from Step 4 and Step 6. If the result of Step 6 contains any errors not found in Step 3, return a non-zero exit code. Otherwise return zero. Kokoro recognizes non-zero as a failure and zero as success.
 
