@@ -125,4 +125,16 @@ The following values are accepted:
 
 # Requirement
 
+## Maven and Java version
 This enforcer rule requires Maven 3.6.0 or later and Java 8.
+
+## No concurrent execution with `install` task
+
+This enforcer rule relies on the immutability of JAR files in the class path. Running this enforcer rule concurrently (the `-T` option in `mvn`) with `install` task causes exceptions with `The source class in the reference is no longer available in the class path`. If you want concurrent execution of Maven, split the `install` lifecycle from `verify`:
+
+```
+$ mvn -T 1.5C verify
+$ mvn -T 1.5C install -Denforcer.skip=true
+```
+
+
