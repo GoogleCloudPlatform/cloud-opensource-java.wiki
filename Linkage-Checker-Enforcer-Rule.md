@@ -130,7 +130,18 @@ This enforcer rule requires Maven 3.6.0 or later and Java 8.
 
 ## No concurrent execution with `install` task
 
-This enforcer rule relies on the immutability of JAR files in the class path. Running this enforcer rule concurrently (the `-T` option in `mvn`) with `install` task causes exceptions with `The source class in the reference is no longer available in the class path`. If you want concurrent execution of Maven, split the `install` lifecycle from `verify`:
+This enforcer rule relies on the immutability of JAR files in the class path. Running this enforcer rule concurrently (the `-T` option in `mvn`) with `install` task causes PluginExecutionException with the following error:
+
+```
+Caused by: org.apache.maven.plugin.PluginExecutionException: Execution enforce-linkage-checker of goal
+  org.apache.maven.plugins:maven-enforcer-plugin:3.0.0-M3:enforce failed: The source class in the reference
+  is no longer available in the class path
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:148)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:208)
+```
+
+
+If you want concurrent execution of Maven, split the `install` lifecycle from `verify`:
 
 ```
 $ mvn -T 1.5C verify
