@@ -18,7 +18,7 @@ linkageChecker {
 }
 ```
 
-## What is a configuration?
+## What is a "configuration"?
 
 A configuration in Gradle is a list of dependencies. In your build.gradle, you declare dependencies of your project with `dependencies` clause. It actually adds the dependency to the configuration you specify in the arguments to the clause. For example, assume you have a build.gradle with the following dependencies:
 
