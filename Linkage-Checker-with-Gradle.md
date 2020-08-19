@@ -3,6 +3,8 @@ The Linkage Checker Gradle plugin verifies that a project's classpath does not h
 - **Gradle's way**: When Gradle builds dependency graphs and it encounters multiple versions of the same library, it selects the highest versions of library in the transitive dependencies.
 - **Maven's way**: When Maven builds dependency graphs and it encounters multiple versions of the same library, it selects the closest (the minimum hop from the root) version to the root project.
 
+If you have Gradle project that produces a library which Maven users depend on it, it's worth checking your library's dependency in Maven's manner.
+
 # Check Gradle project's dependency in Gradle's way
 
 To check Gradle project's dependency graph in Gradle's way, use the Linkage Checker Gradle plugin. The plugin installs "linkageCheck" task to the project and specify the configuration you want to check.
