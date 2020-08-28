@@ -12,9 +12,11 @@ java.lang.NoSuchMethodError: java.nio.CharBuffer.flip()Ljava/nio/CharBuffer;
 In the example above, why does TextFormat$Parser throws NoSuchMethodError? In Java 8, `java.nio.CharBuffer`'s [`flip()` method](https://docs.oracle.com/javase/8/docs/api/java/nio/Buffer.html#flip--) has return type `java.nio.Buffer`. The class file of `TextFormat$Parser` tried to call the method but with return type `java.nio.CharBuffer`. Java 8 runtime looks up method using both method name and types (both the parameter and return type), it fails to lookup the method. There's no such method `flip` in `java.nio.CharBuffer` that returns `java.nio.CharBuffer`.
 
 
-# Difficult Detection
+# Difficulty in Detection
 
-There are reasons that this problem sneaks into libraries.
+Detecting this problem is difficult. Protobuf-java 3.12.4 was released on July 28th and the issue above was filed August 18th. By that time, around 172 Google Cloud Java client libraries had the version of protobuf in their dependencies.
+
+Here are reasons why it's difficult to prevent:
 
 - The project might already set `-target 8` in `javac` or `<target>8</target>` in Maven. This works for Java 8 but not enough for Java 9+.
 - The Java8 runtime can load the bytecode (major version: 52) without problem until it hits `NoSuchMethodError`.
@@ -35,6 +37,14 @@ If we cast instances of CharBuffer and ByteBuffer to Buffer, then the generated 
 ((Buffer)charBuffer).flip();
 ```
 
+
+# Tools
+
+## Animal Sniffer
+
+Animal Sniffer can check your classes against the signature of different versions of Java runtime.
+
+https://www.mojohaus.org/animal-sniffer/animal-sniffer-maven-plugin/examples/checking-signatures.html
 
 
 
