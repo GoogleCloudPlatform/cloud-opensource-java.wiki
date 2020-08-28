@@ -19,7 +19,7 @@ There are reasons that this problem sneaks into libraries.
 - The project might already set `-target 8` in `javac` or `<target>8</target>` in Maven. This works for Java 8 but not enough for Java 9+.
 - The Java8 runtime can load the bytecode (major version: 52) without problem until it hits `NoSuchMethodError`.
 - The affected classes are small. It's `java.nio.CharBuffer`, `java.nio.ByteBuffer`, and `java.nio.Buffer`.
-- The problem does not surface when a pull request check uses Java 8 or Java 9+; the problem surfaces when Java 8 runtime uses class files compiled by Java 9+.
+- The problem does not surface when a pull request check uses sorely one Java version. Compiling the project in Java 11 and running tests in Java 8 would detect this issue but such setup is rare. 
 
 # Solutions
 
