@@ -9,7 +9,7 @@ java.lang.NoSuchMethodError: java.nio.CharBuffer.flip()Ljava/nio/CharBuffer;
 
 ## Why NoSuchMethodError?
 
-In the example above, why does TextFormat$Parser throws NoSuchMethodError? In Java 8, `java.nio.CharBuffer`'s [`flip()` method](https://docs.oracle.com/javase/8/docs/api/java/nio/Buffer.html#flip--) has return type `java.nio.Buffer`. The class file of `TextFormat$Parser` tried to call the method but with return type `java.nio.CharBuffer`. The Java 8 runtime looks up method using both method name and types (both the parameter and return type). However, there's no method `flip` in `java.nio.CharBuffer` that returns `java.nio.CharBuffer`.
+In the example above, why does TextFormat$Parser throws NoSuchMethodError? In Java 8, `java.nio.CharBuffer`'s [`flip()` method](https://docs.oracle.com/javase/8/docs/api/java/nio/Buffer.html#flip--) has return type `java.nio.Buffer`. The class file of `TextFormat$Parser` tried to call the method but with return type `java.nio.CharBuffer`. The Java 8 runtime looks up method using both method name and types (both the parameter and return type). However, there's no method `flip` in Java 8's `java.nio.CharBuffer` that returns `java.nio.CharBuffer`.
 
 
 # Difficulty in Detection
