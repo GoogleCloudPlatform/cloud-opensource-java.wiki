@@ -9,7 +9,7 @@ java.lang.NoSuchMethodError: java.nio.CharBuffer.flip()Ljava/nio/CharBuffer;
 
 ## Why NoSuchMethodError?
 
-In the example above, why does TextFormat$Parser throws NoSuchMethodError? In Java 8, `java.nio.CharBuffer`'s [`flip()` method](https://docs.oracle.com/javase/8/docs/api/java/nio/Buffer.html#flip--) has return type `java.nio.Buffer`. The class file of `TextFormat$Parser` tried to call the method but with return type `java.nio.CharBuffer`. Java 8 runtime looks up method using both method name and types (both the parameter and return type), it fails to lookup the method. There's no such method `flip` in `java.nio.CharBuffer` that returns `java.nio.CharBuffer`.
+In the example above, why does TextFormat$Parser throws NoSuchMethodError? In Java 8, `java.nio.CharBuffer`'s [`flip()` method](https://docs.oracle.com/javase/8/docs/api/java/nio/Buffer.html#flip--) has return type `java.nio.Buffer`. The class file of `TextFormat$Parser` tried to call the method but with return type `java.nio.CharBuffer`. The Java 8 runtime looks up method using both method name and types (both the parameter and return type). However, there's no method `flip` in `java.nio.CharBuffer` that returns `java.nio.CharBuffer`.
 
 
 # Difficulty in Detection
@@ -21,7 +21,7 @@ Here are reasons why it's difficult to prevent:
 - The project might already set `-target 8` in `javac` or `<target>8</target>` in Maven. This works for Java 8 but not enough for Java 9+.
 - The Java8 runtime can load the bytecode (major version: 52) without problem until it hits `NoSuchMethodError`.
 - The affected classes are small. It's `java.nio.CharBuffer`, `java.nio.ByteBuffer`, and `java.nio.Buffer`.
-- The problem does not surface when a pull request check uses sorely one Java version. Compiling the project in Java 11 and running tests in Java 8 would detect this issue but such setup is rare. 
+- The problem does not surface when a pull request check uses only one Java version. Compiling the project in Java 11 and running tests in Java 8 would detect this issue but such setup is rare. 
 
 # Solutions
 
