@@ -24,7 +24,7 @@ When the job fails, it notifies the owner of this repository (GoogleCloudPlatfor
 
 ## Failure at Step 2
 
-(As Linkage Monitor detects the problem upon pull requests, this case should not happen.)
+([the protobuf problem](https://github.com/protocolbuffers/protobuf/issues/7827) has affected the GCP Java client libraries already as of September 2020. Once it's resolved, as Linkage Monitor detects the problem upon pull requests, this case should not happen in future.)
 
 If the job finds any invalid references at Step 2, we take the following actions:
 
