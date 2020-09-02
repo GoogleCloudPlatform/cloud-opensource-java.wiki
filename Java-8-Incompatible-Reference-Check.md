@@ -26,7 +26,6 @@ After the all dependencies are upgraded to the latest version, the job should su
 If the job finds any invalid references at Step 3, but not in Step 2, it means the problematic latest version is not yet part of the dependency graphs of the libraries in the BOM. We take the following actions:
 
 - We communicate to the library owner to publish a new version with a fix.
-  
 - We communicate to Google Cloud Java client team to wait until the problem is resolved.
 
 After the latest version of the library fixes the problem, the job should succeed.
