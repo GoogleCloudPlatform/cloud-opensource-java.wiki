@@ -14,11 +14,17 @@ If it finds any references to the Java core library that are not present in Java
 
 This job runs daily through GitHub Actions.
 
+### Why not as a pull request check?
+
+Since late August 2020, Linkage Monitor and Linkage Checker are capable of finding the invalid references. As google-cloud-bom repository has Linkage Monitor setup, it should detect the problem as a pull request check. We don't need to setup additional check for the problem.
+
 # Actions upon the Job Failure
 
 When the job fails, it notifies the owner of this repository (GoogleCloudPlatform/cloud-opensource-java). Depending on the step that detects failures, we follow-up library owners.
 
 ## Failure at Step 2
+
+(As Linkage Monitor detects the problem upon pull requests, this case should not happen.)
 
 If the job finds any invalid references at Step 2, we take the following actions:
 
