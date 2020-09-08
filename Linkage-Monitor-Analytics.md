@@ -16,7 +16,7 @@ Measure usage of linkage monitor.
 We will create a new Google Analytics Project. We'll use the Google Analytics Java client library to collect metrics such as
 
 * Number of runs
-* Linkage errors detectedt
+* Linkage errors detected
 
 
 ## Related work
@@ -36,6 +36,19 @@ will include analytics code or depend on GA in any way.
 
 In particular the Maven enforcer rule and the dependencies library will not have any dependencies on analytics. 
 
+We may collect: 
+
+URL of the Github repository
+Github repository name
+Github organization
+Linkage monitor version
+Java version
+Maven version
+PR number and URL
+Linkage errors detected
+Amount of time the tool ran
+
+We do not include any user data or PII, as can be seen above.
 
 ## Caveats
 
