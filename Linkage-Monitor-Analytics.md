@@ -9,7 +9,11 @@ Measure usage of linkage monitor.
 
 ## Background
 
+We'd like to have a good overview of:
 
+* How many repositories and projects use the linkage monitor
+* How many PRs it checks
+* How many linkage errors it finds. 
 
 ## Overview
 
@@ -18,16 +22,9 @@ We will create a new Google Analytics Project. We'll use the Google Analytics Ja
 * Number of runs
 * Linkage errors detected
 
-
-## Related work
-
-Cloud Tools for Eclipse Analytics
-
-
 ## Infrastructure
 
 Google Analytics
-
 
 ## Detailed design
 
@@ -55,7 +52,6 @@ We do not include any user data or PII, as can be seen above.
 ## Latency
 
 Google analytics pings are asynchronous and should not block our existing code. 
-
 
 ## Scalability
 
@@ -93,8 +89,6 @@ Furthermore, we whitelist the Github organizations we collect information from. 
 * grpc
 
 We may further restrict this by repository; e.g. to allow collection of information from Apache Beam but not all Apache projects. 
-
-
 
 
 ## Testing plan
