@@ -125,7 +125,8 @@ dependencies {
 }
 ```
 
-Note that `enforcedPlatform` keyword would supersede the constraints.
+Note that, as `enforcedPlatform` keyword would supersede the `constraints` keyword,
+you cannot use `enforcedPlatform` if you want to override the Guava flavor.
 
 ## Intrinsic conflicts
 
