@@ -120,12 +120,12 @@ dependencies {
   constraints {
     api 'com.google.guava:guava:29.0-jre' // "-jre" for Java 8 or higher
   }
-  api enforcedPlatform('com.google.cloud:libraries-bom:12.1.0')
+  api platform('com.google.cloud:libraries-bom:12.1.0')
   ...
 }
 ```
 
-
+Note that `enforcedPlatform` keyword would supersede the constraints.
 
 ## Intrinsic conflicts
 
