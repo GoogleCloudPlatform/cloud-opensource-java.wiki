@@ -1,7 +1,7 @@
 * Status: Draft Proposal, not implemented
 * Authors: @elharo
 * Contributors: 
-* Last updated: 2020-09-08
+* Last updated: 2020-11-16
 
 ## Objective
 
@@ -17,10 +17,14 @@ We'd like to have a good overview of:
 
 ## Overview
 
-We will create a new Google Analytics Project. We'll use the Google Analytics Java client library to collect metrics such as
+We will create a new Google Analytics Project. We'll use the Google Analytics Java client library to collect metrics about
 
 * Number of runs
 * Linkage errors detected
+* Number of repositories installed in
+* Number of artifacts
+
+This will all be behind a flag which is off by default.
 
 ## Infrastructure
 
@@ -33,19 +37,19 @@ will include analytics code or depend on GA in any way.
 
 In particular the Maven enforcer rule and the dependencies library will not have any dependencies on analytics. 
 
-We may collect: 
+We will collect: 
 
-URL of the Github repository
-Github repository name
-Github organization
-Linkage monitor version
-Java version
-Maven version
-PR number and URL
-Linkage errors detected
-Amount of time the tool ran
+* URL of the Github repository
+* Github repository name
+* Github organization
+* Linkage monitor version
+* Java version
+* Maven version
+* PR number and URL
+* Linkage errors detected
+* Amount of time the tool ran
 
-We do not include any user data or PII, as can be seen above.
+We do not include any user data or personally identifiable information, as can be seen above.
 
 ## Caveats
 
@@ -88,7 +92,7 @@ Furthermore, we whitelist the Github organizations we collect information from. 
 * census-instrumentation
 * grpc
 
-We may further restrict this by repository; e.g. to allow collection of information from Apache Beam but not all Apache projects. 
+We may further restrict this by repository; for instance, to allow collection of information from Apache Beam but not all Apache projects. 
 
 
 ## Testing plan
@@ -104,6 +108,3 @@ TBD
 TBD
 
 ## Rollback strategy
-
-TBD
-Can we put this behind a flag? 
