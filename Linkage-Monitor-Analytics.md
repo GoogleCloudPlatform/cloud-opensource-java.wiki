@@ -24,7 +24,11 @@ We will create a new Google Analytics Project. We'll use the Google Analytics Ja
 * Number of repositories installed in
 * Number of artifacts
 
-This will all be behind a flag which is off by default.
+This will all be behind the `send-analytics` flag which is off by default. We'll update com.google.cloud.tools.dependencies.linkagemonitor.LinkageMonitor so we run it from the script like
+
+java -jar ${JAR} --send-analytics com.google.cloud:libraries-bom
+
+If the flag is present, the monitor pings GA when it runs. If the flag isn't present, it doesn't ping.
 
 ## Infrastructure
 
