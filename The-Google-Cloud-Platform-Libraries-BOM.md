@@ -32,7 +32,7 @@ but do not specify their version there.
       <dependency>
         <groupId>com.google.cloud</groupId>
         <artifactId>libraries-bom</artifactId>
-        <version>15.1.0</version>
+        <version>16.0.0</version>
         <type>pom</type>
         <scope>import</scope>
        </dependency>
@@ -64,7 +64,7 @@ If you are using Gradle 4.x, add `enableFeaturePreview('IMPROVED_POM_SUPPORT')` 
 
 ```
 dependencies {
-  api enforcedPlatform('com.google.cloud:libraries-bom:15.1.0')
+  api enforcedPlatform('com.google.cloud:libraries-bom:16.0.0')
   api 'com.google.cloud:google-cloud-storage'
   api 'com.google.guava:guava'
 }
@@ -80,10 +80,10 @@ https://docs.gradle.org/4.6/release-notes.html#bom-import).
 
 Google's Guava release contains two flavors of artifacts:
 "-jre" and "-android" versions.
-The one with "-jre" (such as `com.google.guava:guava:29.0-jre`) is
+The one with "-jre" (such as `com.google.guava:guava:30.0-jre`) is
 for Java 8 and supports lambda functions and streams.
 The other flavor with the "-android" suffix 
-(such as `com.google.guava:guava:29.0-android`) is for Java 7.
+(such as `com.google.guava:guava:30.0-android`) is for Java 7.
 
 The Google Cloud Platform Libraries BOM contains Guava with the "-android" flavor
 to ensure that the BOM works in Java 7.
@@ -120,7 +120,7 @@ dependencies {
   constraints {
     api 'com.google.guava:guava:30.0-jre' // "-jre" for Java 8 or higher
   }
-  api platform('com.google.cloud:libraries-bom:15.1.0')
+  api platform('com.google.cloud:libraries-bom:16.0.0')
   ...
 }
 ```
