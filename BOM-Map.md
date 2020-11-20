@@ -1,4 +1,4 @@
-(This tool is still in draft)
+(We decided not to implement this tool.)
 
 Given a Maven BOM, BOM Map builds a map from the artifact IDs to the versions for the Maven artifacts in the BOM. 
 
