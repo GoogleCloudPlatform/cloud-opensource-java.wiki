@@ -34,6 +34,7 @@ If the flag is present, the monitor pings GA when it runs. If the flag isn't pre
 
 * Google Analytics for storage and reporting
 * The [Google Analytics Measurement Protocol](https://developers.google.com/analytics/devguides/collection/protocol/v1) for sending data from the monitor to GA
+* [Google Analytics for Firebase](https://firebase.google.com/docs/analytics/)
 
 ## Detailed design
 
