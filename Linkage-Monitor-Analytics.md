@@ -57,7 +57,9 @@ We will collect:
 We do not include any user data or personally identifiable information, as can be seen above.
 Everything we include is already published in the publicly visible output of the individual
 linkage monitor runs, whether installed in Kokoro or Github Actions. We're simply
-accumulating this already public information across runs and repos. 
+accumulating this already public information across runs and repos.
+
+*TBD: how do we display and report on the data once it's arrived in Clearcut?*
 
 ## Caveats
 
