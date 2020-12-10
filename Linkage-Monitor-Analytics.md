@@ -32,7 +32,7 @@ If the flag is present, the monitor pings GA when it runs. If the flag isn't pre
 
 ## Infrastructure
 
-* Clearcut for storage and reporting
+* [Clearcut](https://g3doc.corp.google.com/wireless/android/metrics/clearcut/g3doc/basic/index.md?cl=head) for storage and reporting
 * Firelog over HTTPS for sending data from the monitor to Clearcut
 
 ## Detailed design
