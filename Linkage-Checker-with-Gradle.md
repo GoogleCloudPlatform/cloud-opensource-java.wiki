@@ -20,6 +20,20 @@ linkageChecker {
 }
 ```
 
+Run the task to detect linkage errors:
+
+```
+$ ./gradlew linkageCheck
+...
+> Task :linkageCheck FAILED
+Linkage Checker rule found 81 errors:
+Class com.jcraft.jzlib.JZlib is not found;
+  referenced by 4 class files
+    io.grpc.netty.shaded.io.netty.handler.codec.spdy.SpdyHeaderBlockJZlibEncoder (io.grpc:grpc-netty-shaded:1.28.1)
+    io.grpc.netty.shaded.io.netty.handler.codec.compression.JZlibEncoder (io.grpc:grpc-netty-shaded:1.28.1)
+...
+```
+
 ## What is a "configuration"?
 
 A configuration in Gradle is a list of dependencies. In your build.gradle, you declare dependencies of your project with `dependencies` clause. It actually adds the dependency to the configuration you specify in the arguments to the clause. For example, assume you have a build.gradle with the following dependencies:
