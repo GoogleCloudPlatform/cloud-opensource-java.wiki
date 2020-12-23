@@ -58,7 +58,7 @@ version of `google-cloud-storage` and `guava` are omitted.
 
 BOMs are supported by default in Gradle 5.x or later. Simply add a "platform" 
 dependency on `com.google.cloud:libraries-bom` and remove the version from the
-dependency declarations of the artifacts build.gradle. 
+dependency declarations of the artifact's build.gradle. 
 
 If you are using Gradle 4.x, add `enableFeaturePreview('IMPROVED_POM_SUPPORT')` to your `settings.gradle`.
 
