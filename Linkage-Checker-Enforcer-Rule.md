@@ -1,7 +1,7 @@
 The Linkage Checker Enforcer Rule verifies that a project's runtime classpath does not have
 any [linkage errors](https://jlbp.dev/glossary.html#linkage-error).
 The rule assumes that the classpath is constructed from a project's pom.xml according to the
-[usual Maven algorithm](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#:~:text=Dependency%20mediation%20%2D%20this%20determines%20what,in%20the%20tree%20of%20dependencies.)
+[usual Maven algorithm](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#:~:text=Dependency%20mediation%20%2D%20this%20determines%20what,in%20the%20tree%20of%20dependencies).
 
 # Usage
 
