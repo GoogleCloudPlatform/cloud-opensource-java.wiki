@@ -148,7 +148,7 @@ $ mvn -T 1.5C verify
 $ mvn -T 1.5C install -Denforcer.skip=true
 ```
 
-## Old aether-util incompatibility
+## No aether-util for Linkage Checker
 
 If you use the Linkage Checker Enforcer Rule with other enforcer rule (such as `extra-enforcer-rules`), it sometimes causes the following "An API incompatibility" error: `Execution enforce-linkage-checker of goal org.apache.maven.plugins:maven-enforcer-plugin:3.0.0-M3:enforce failed: An API incompatibility was encountered while executing org.apache.maven.plugins:maven-enforcer-plugin:3.0.0-M3:enforce: java.lang.IllegalAccessError: tried to access method org.eclipse.aether.util.ChecksumUtils.toHexString([B)Ljava/lang/String; from class org.eclipse.aether.connector.basic.ChecksumCalculator$Checksum`. This error means the class in the old aether-util is not compatible with the one transitively used by Linkage Checker. To resolve this dependency conflict, add the following dependency to `extra-enforcer-rules` that explicitly excludes old aether-util artifact:
 
