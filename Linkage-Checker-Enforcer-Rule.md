@@ -163,17 +163,12 @@ If you use the Linkage Checker Enforcer Rule with other enforcer rule (such as `
             <artifactId>linkage-checker-enforcer-rules</artifactId>
             <version>1.5.6</version>
           </dependency>
-          <!-- Add this extra-enforcer-rules dependency to avoid  -->
+          <!-- Add this maven-resolver-util dependency to avoid dependency conflicts
+               with extra-enforcer-rules -->
           <dependency>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>extra-enforcer-rules</artifactId>
-            <version>1.3</version>
-            <exclusions>
-              <exclusion>
-                <groupId>org.eclipse.aether</groupId>
-                <artifactId>aether-util</artifactId>
-              </exclusion>
-            </exclusions>
+            <groupId>org.apache.maven.resolver</groupId>
+            <artifactId>maven-resolver-util</artifactId>
+            <version>1.6.1</version>
             <scope>compile</scope>
           </dependency>
         </dependencies>
