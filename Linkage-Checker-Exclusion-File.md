@@ -25,7 +25,7 @@ The exclusion file is an XML file (See a complete example file is in Example).  
 
 # Example
 
-Here is an example XML file to filter linkage error by source and target:
+Here is an excerpt from the default exclusion XML file. It filters linkage error by source and target.
 
 ```xml
 <LinkageCheckerFilter>
