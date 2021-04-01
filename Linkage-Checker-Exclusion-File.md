@@ -20,6 +20,7 @@ The exclusion file is an XML file (See a complete example file is in Example).  
 ## Attributes
 
 - Package, Class, Method, and Field elements have “name” attribute.
+  - A package's name works as a prefix match. Package name "com.google" matches "com.google.common.ImmutableList", for exmaple.
 - Method and Field elements have “className” attribute.
 
 
