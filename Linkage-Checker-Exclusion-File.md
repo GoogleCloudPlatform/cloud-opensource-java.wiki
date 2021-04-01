@@ -23,6 +23,40 @@ The exclusion file is an XML file (See a complete example file is in Example).  
   - A package's name works as a prefix match. Package name "com.google" matches "com.google.common.ImmutableList", for exmaple.
 - Method and Field elements have “className” attribute.
 
+# Example
+
+Here is an example XML file to filter linkage error by source and target:
+
+```
+<LinkageCheckerFilter>
+  <LinkageError>
+    <Source>
+      <Package name="reactor.core.publisher" />
+    </Source>
+    <Reason>
+      reactor-core's Traces catches Throwable to detect classes available in
+      Java 9+. As Linkage Checker targets Java 8, it ignores these errors to avoid
+      false positives.
+      https://github.com/GoogleCloudPlatform/cloud-opensource-java/issues/816
+    </Reason>
+  </LinkageError>
+
+  <LinkageError>
+    <Target>
+      <Package name="jdk.vm.ci" />
+    </Target>
+    <Source>
+      <Package name="com.oracle.svm" />
+    </Source>
+    <Reason>
+      GraalVM-related libraries depend on Java Compiler Interface (JVMCI) that
+      only exists in special JDK. These missing classes are false positives, because
+      the code is only invoked when running in a GraalVM.
+      https://github.com/GoogleCloudPlatform/cloud-opensource-java/issues/929
+    </Reason>
+  </LinkageError>
+</LinkageCheckerFilter>
+```
 
 # Default Exclusion Rules
 
