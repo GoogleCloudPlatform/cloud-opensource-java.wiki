@@ -123,6 +123,8 @@ The following values are accepted:
 - `DEPENDENCY_MANAGEMENT`: the rule checks the class path calculated from the project's
   `dependencyManagement` section.
 
+In both cases, the rule builds dependency graph that Maven would create. For example, in the dependency graph, the optional dependencies of transitive dependencies are not included in the graph.
+
 # Requirement
 
 ## Maven and Java version
