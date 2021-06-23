@@ -32,7 +32,7 @@ but do not specify their version there.
       <dependency>
         <groupId>com.google.cloud</groupId>
         <artifactId>libraries-bom</artifactId>
-        <version>20.6.0</version>
+        <version>20.7.0</version>
         <type>pom</type>
         <scope>import</scope>
        </dependency>
@@ -64,7 +64,7 @@ If you are using Gradle 4.x, add `enableFeaturePreview('IMPROVED_POM_SUPPORT')` 
 
 ```
 dependencies {
-  api enforcedPlatform('com.google.cloud:libraries-bom:20.6.0')
+  api enforcedPlatform('com.google.cloud:libraries-bom:20.7.0')
   api 'com.google.cloud:google-cloud-storage'
   api 'com.google.guava:guava'
 }
