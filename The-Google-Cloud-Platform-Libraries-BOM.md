@@ -1,10 +1,12 @@
 Google publishes over two hundred open source Java libraries that make it
 easier to use services in Google Cloud Platform (GCP). Additionally
 Google maintains several foundation libraries that can be used for
-very general purposes, which the GCP libraries also depend on. This
-document explains how to use Google Cloud Platform Libraries BOM
-to ensure your projects always have compatible versions of 
-these several hundred different artifacts.
+very general purposes, which the GCP libraries also depend on. 
+When we publish a version of Google Cloud Platform Libraries BOM, we
+ensure that the libraries in the BOM do not have dependency conflicts,
+that would manifest as `NoSuchMethodError` or `NoClassDefFoundError`.
+By using the Libraries BOM, you can ensure your projects always have compatible versions
+of these several hundred different artifacts.
 
 These recommendations apply to the components of these libraries:
 
