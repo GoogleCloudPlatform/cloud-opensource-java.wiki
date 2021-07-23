@@ -78,6 +78,13 @@ https://docs.gradle.org/current/userguide/platforms.html#sub:bom_import).
 For Gradle 4 example, refer to [Gradle 4.6 Release Notes: BOM import](
 https://docs.gradle.org/4.6/release-notes.html#bom-import).
 
+## SBT
+
+SBT [does not currently support BOMs](https://github.com/sbt/sbt/issues/4531). 
+
+## Bazel
+
+Bazel [does not currently support BOMs](https://github.com/bazelbuild/rules_jvm_external/issues/229). 
 ## Guava Versions "-jre" or "-android"
 
 Google's Guava release contains two flavors of artifacts:
