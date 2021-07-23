@@ -97,7 +97,7 @@ Google's Guava release contains two flavors of artifacts:
 The one with "-jre" (such as `com.google.guava:guava:30.1.1-jre`) is
 for Java 8 and supports lambda functions and streams.
 The other flavor with the "-android" suffix 
-(such as `com.google.guava:guava:30.1.1-android`) is for Java 7.
+(such as `com.google.guava:guava:30.1.1-android`) is for Java 7 and Android development.
 
 The Google Cloud Platform Libraries BOM contains Guava with the "-android" flavor
 to ensure that the BOM works in Java 7.
