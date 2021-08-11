@@ -18,6 +18,8 @@ linkageChecker {
   configurations = ['compile']
   reportOnlyReachable = true
 }
+// Run build task first to generate JAR file of this project
+linkageCheck.dependsOn('build')
 ```
 
 Run the task to detect linkage errors:
