@@ -72,7 +72,7 @@ dependencies {
 ```
 
 For more details for Gradle's `platform` and `enforcedPlatform` keyword, refer to [Gradle: Importing Maven BOMs](
-https://docs.gradle.org/current/userguide/platforms.html#sub:bom_import). In short, the difference between the two keywords is that `enforcedPlatform` controls the transitive dependencies' versions.
+https://docs.gradle.org/current/userguide/platforms.html#sub:bom_import). In short, both keywords supply the direct dependency versions and the `enforcedPlatform` also controls the transitive dependencies' versions.
 
 If you are using Gradle 4, add `enableFeaturePreview('IMPROVED_POM_SUPPORT')` to your `settings.gradle`.
 For details, refer to [Gradle 4.6 Release Notes: BOM import](
