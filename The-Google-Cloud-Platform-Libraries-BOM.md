@@ -58,21 +58,21 @@ version of `google-cloud-storage` and `guava` are omitted.
 
 ## Gradle
 
-Gradle also supports BOMs. Simply add a `enforcedPlatform` 
+Gradle also supports BOMs. Simply add a `platform` 
 dependency on `com.google.cloud:libraries-bom` and remove the version from the
 dependency declarations of the artifact's build.gradle. 
 
 
 ```
 dependencies {
-  api enforcedPlatform('com.google.cloud:libraries-bom:24.0.0')
+  api platform('com.google.cloud:libraries-bom:24.0.0')
   api 'com.google.cloud:google-cloud-storage'
   api 'com.google.guava:guava'
 }
 ```
 
-For more details for Gradle's `enforcedPlatform` and `platform` keyword, refer to [Gradle: Importing Maven BOMs](
-https://docs.gradle.org/current/userguide/platforms.html#sub:bom_import). In short, the difference between the two keywords is that `enforcedPlatform` controls the transitive dependencies.
+For more details for Gradle's `platform` and `enforcedPlatform` keyword, refer to [Gradle: Importing Maven BOMs](
+https://docs.gradle.org/current/userguide/platforms.html#sub:bom_import). In short, the difference between the two keywords is that `enforcedPlatform` controls the transitive dependencies' versions.
 
 If you are using Gradle 4, add `enableFeaturePreview('IMPROVED_POM_SUPPORT')` to your `settings.gradle`.
 For details, refer to [Gradle 4.6 Release Notes: BOM import](
