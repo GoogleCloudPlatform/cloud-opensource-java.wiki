@@ -76,9 +76,7 @@ https://docs.gradle.org/current/userguide/platforms.html#sub:bom_import). In sho
 
 If you are using Gradle 4, add `enableFeaturePreview('IMPROVED_POM_SUPPORT')` to your `settings.gradle`.
 For details, refer to [Gradle 4.6 Release Notes: BOM import](
-https://docs.gradle.org/4.6/release-notes.html#bom-import).
-
-Prior to the version version 4, Gradle didn't support BOMs.
+https://docs.gradle.org/4.6/release-notes.html#bom-import). Prior to the version version 4.6, Gradle didn't support BOMs.
 
 ## SBT
 
