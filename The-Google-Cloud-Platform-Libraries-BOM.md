@@ -14,7 +14,6 @@ These recommendations apply to the components of these libraries:
 - [protobuf](https://github.com/protocolbuffers/protobuf)
 - [grpc-java](https://github.com/grpc/grpc-java)
 - [google-http-java-client](https://github.com/googleapis/google-http-java-client)
-- [google-cloud-java](https://github.com/googleapis/google-cloud-java)
 
 To ensure that your own project uses compatible versions of these
 libraries and all their component artifacts,
