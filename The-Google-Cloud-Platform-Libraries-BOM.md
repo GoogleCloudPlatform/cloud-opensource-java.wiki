@@ -64,14 +64,14 @@ dependency declarations of the artifact's build.gradle.
 
 ```
 dependencies {
-  api platform('com.google.cloud:libraries-bom:24.0.0')
-  api 'com.google.cloud:google-cloud-storage'
-  api 'com.google.guava:guava'
+  implementation platform('com.google.cloud:libraries-bom:24.0.0')
+  implementation 'com.google.cloud:google-cloud-storage'
+  implementation 'com.google.guava:guava'
 }
 ```
 
-For more details for Gradle's `platform` and `enforcedPlatform` keywords, refer to [Gradle: Importing Maven BOMs](
-https://docs.gradle.org/current/userguide/platforms.html#sub:bom_import). In short, both keywords supply dependency versions declared in a BOM, while `enforcedPlatform` enforces them (and thus overrides what you specified).
+The `platform` and `enforcedPlatform` keywords supply dependency versions declared in a BOM. The `enforcedPlatform` keyword enforces the dependency versions declared in the BOM and thus overrides what you specified. For more details of the `platform` and `enforcedPlatform` keywords Gradle 5.x or higher, see [Gradle: Importing Maven BOMs](
+https://docs.gradle.org/current/userguide/platforms.html#sub:bom_import).
 
 If you are using Gradle 4, add `enableFeaturePreview('IMPROVED_POM_SUPPORT')` to your `settings.gradle`.
 For details, refer to [Gradle 4.6 Release Notes: BOM import](
@@ -135,14 +135,14 @@ In Gradle,
 ```
 dependencies {
   constraints {
-    api 'com.google.guava:guava:30.1.1-jre' // "-jre" for Java 8 or higher
+    implementation 'com.google.guava:guava:30.1.1-jre' // "-jre" for Java 8 or higher
   }
-  api platform('com.google.cloud:libraries-bom:20.9.0')
+  implementation platform('com.google.cloud:libraries-bom:20.9.0')
   ...
 }
 ```
 
-Note that, as `enforcedPlatform` keyword would supersede the `constraints` keyword,
-you cannot use `enforcedPlatform` if you want to override the Guava flavor.
-
-
+The previous sample doesn't work if you use `enforcedPlatform` because
+`enforcedPlatform` takes precedence over `constraints`. If you want to use `enforcedPlatform` with
+the Guava flavor, you can configure
+[`ResolutionStrategy`](https://docs.gradle.org/current/dsl/org.gradle.api.artifacts.ResolutionStrategy.html).
